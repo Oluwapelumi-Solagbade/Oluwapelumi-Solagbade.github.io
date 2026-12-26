@@ -202,38 +202,61 @@ HOME = """
     <img class="portrait" src="assets/portrait.jpg" alt="Oluwapelumi Solagbade">
     <div>
       <h1>Oluwapelumi Solagbade</h1>
-      <p class="tagline">Using AI to decode the brain and make precision
-      medicine work for everyone, Africa included</p>
+      <p class="tagline">Building AI for neurological disease, and testing
+      whether it holds for the patients the data left out</p>
       __ICONROW__
     </div>
   </div>
 
   <div class="measure">
-    <p>I have always spoken quickly. As a child that made me curious about what
-    sets the speed of thought (the brain), and the question turned into a research interest
-    in <strong>computational neurology</strong>: using computation to work out
-    how the brain does what it does, and what has gone wrong in
-    <strong>neurological disease</strong>. My aim is to use AI to decode how the
-    brain computes, and to make the results hold for populations neuroscience
-    has barely measured.</p>
+    <p>I grew up speaking faster than people could follow. Being told to slow
+    down felt like being asked to change something I did not control, and it
+    made me curious about how a brain that is normally so precise gets its
+    timing wrong. That curiosity took me to medicine.</p>
 
-    <p>I am a medical student at Obafemi Awolowo University and a visiting
-    research fellow at the Institute of Neuroscience and Medicine (INM-7),
+    <p>What kept me there was what <strong>neurological disease</strong> does to
+    a family. My grandfather lived with Parkinson&rsquo;s for ten years in a town
+    with no neurologist, and I have lost relatives to stroke and to a brain
+    tumour. On the wards at Obafemi Awolowo University we manage those diseases
+    with broad-spectrum drugs and almost no way to see what is happening
+    underneath. I wanted the tools to look, so I taught myself to build them.
+    That is the work I do now, and the name for it is
+    <strong>computational neurology</strong>.</p>
+
+    <p>Most models of the brain are built on North American and European data,
+    and when they travel, nobody checks. The one long study that did look
+    followed 2,226 Yoruba Nigerians and 1,919 African Americans for about nine
+    years. It found that APOE &epsilon;4 raises Alzheimer&rsquo;s risk in both,
+    but far less in the Yoruba: a hazard ratio of 1.35 against 2.47. The authors
+    wrote that <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4012422">the
+    reasons for the difference remain unclear</a>. A decade on, they still are.
+    Whatever lets one population carry a risk allele more lightly is a mechanism
+    nobody has named, and it cannot be found in cohorts that leave them out. I
+    think that is where the next discoveries in precision medicine are, and I
+    would like to be one of the people who goes looking.</p>
+
+    <p>I am a medical student at Obafemi Awolowo University and a Bayer
+    Foundation Fellow at the Institute of Neuroscience and Medicine (INM-7),
     <a href="https://www.fz-juelich.de/en">Forschungszentrum J&uuml;lich</a>,
-    where I work with Prof. Simon Eickhoff, Dr Kaustubh Patil and Dr Nico Neito on
-    <a href="harmonisation.html">brain-age prediction</a> across western cohorts and a Nigerian clinical cohort. I have published
+    where I work with
+    <a href="https://www.fz-juelich.de/en/jsc/news/events/2018/hbp-colloquium-2018/simon-eickhoff">Simon Eickhoff</a>,
+    <a href="https://www.fz-juelich.de/profile/patil_k">Kaustubh Patil</a> and
+    <a href="https://github.com/N-Nieto">Nicol&aacute;s Nieto</a> on
+    <a href="harmonisation.html">brain-age prediction</a> across ADNI, OASIS-3,
+    PREVENT-AD, HABS-HD and a Nigerian clinical cohort. In 2027 I join James
+    Cole&rsquo;s MANIFOLD Lab at University College London, and the Division of
+    Neuropathology at Queen Square with Zane Jaunmuktane. I have published
     <a href="publications.html">seven papers and reports</a>, including work in
     <em>The Lancet</em> and at
     <a href="https://neurips.cc/virtual/2026/180624">NeurIPS</a>. I plan to do a
     PhD in computer science, because the problems I care about are computational
     ones and I want to be trained to think like a scientist about them.</p>
 
-    <p>When I am not coding, reading or brainstorming with co-founders, I cycle
-    and watch football. I write creative pieces, and I read and watch more science fiction than
-    is probably reasonable. I co-founded
-    <a href="https://neuroaspire.vercel.app/">NeuroAspire</a> in 2024, which has
-    run neuroscience workshops and mentoring for more than 200 students across
-    Nigeria.</p>
+    <p>When I am not coding or reading, I cycle, play the piano and watch
+    football. I write, and I read more science fiction than I admit to. I
+    co-founded <a href="https://neuroaspire.vercel.app/">NeuroAspire</a> in
+    2024, which has run neuroscience workshops and mentoring for more than 200
+    students across Nigeria.</p>
   </div>
 
   <hr>
@@ -1230,14 +1253,18 @@ CV = """
           <li>
             <div>
               <div class="what">Forschungszentrum J&uuml;lich, INM-7</div>
-              <div class="org">Visiting Research Fellow. Brain-age harmonisation across five cohorts.</div>
+              <div class="org">Bayer Foundation Fellow. Brain-age harmonisation across five cohorts, with
+              <a href="https://www.fz-juelich.de/en/jsc/news/events/2018/hbp-colloquium-2018/simon-eickhoff">Simon Eickhoff</a>,
+              <a href="https://www.fz-juelich.de/profile/patil_k">Kaustubh Patil</a> and
+              <a href="https://github.com/N-Nieto">Nicol&aacute;s Nieto</a>.</div>
             </div>
             <div class="when">2026&ndash;27</div>
           </li>
           <li>
             <div>
               <div class="what">University College London, MANIFOLD Lab</div>
-              <div class="org">Incoming. Robustness of Parkinson&rsquo;s progression models.</div>
+              <div class="org">Incoming. Robustness of Parkinson&rsquo;s progression models with James Cole,
+              and neuropathology at Queen Square with Zane Jaunmuktane.</div>
             </div>
             <div class="when">from 2027</div>
           </li>
@@ -1251,7 +1278,7 @@ CV = """
           <li>
             <div>
               <div class="what">Medical Artificial Intelligence Laboratory, Lagos</div>
-              <div class="org">Student Researcher, CONNexin programme.</div>
+              <div class="org">Student Researcher, CONNexin programme, with Udunna Anadazo.</div>
             </div>
             <div class="when">2025&ndash;</div>
           </li>
@@ -1265,21 +1292,24 @@ CV = """
           <li>
             <div>
               <div class="what">Digital Transformations for Health Lab, University of Geneva</div>
-              <div class="org">Research Fellow, remote.</div>
+              <div class="org">Research Fellow, with <a href="https://www.governinghealthfutures2030.org/about-us/meet-the-secretariat/louise-holly/">Louise Holly</a>.
+              Contributed to <em>The Lancet</em> Series on the digital determinants of health.</div>
             </div>
             <div class="when">2025&ndash;26</div>
           </li>
           <li>
             <div>
               <div class="what">Eagle Research Laboratory, LAUTECH</div>
-              <div class="org">Student Researcher. The hippocampal niche study.</div>
+              <div class="org">Student Researcher with Olufunto Adeleye. Behavioural assays in
+              Parkinson&rsquo;s models.</div>
             </div>
             <div class="when">2025</div>
           </li>
           <li>
             <div>
-              <div class="what">Laboratory of Experimental and Translational Neurobiology, UNIMED</div>
-              <div class="org">Student Researcher. Heavy-metal neurotoxicity.</div>
+              <div class="what"><a href="https://www.letneu.org/">Laboratory of Experimental and Translational Neurobiology</a>, UNIMED</div>
+              <div class="org">Student Researcher with <a href="https://www.unimed.edu.ng/staff-profile/omijomone">Omamuyovwi Ijomone</a>.
+              Heavy-metal neurotoxicity in <em>C. elegans</em>; wrote the automated tracker.</div>
             </div>
             <div class="when">2025</div>
           </li>
