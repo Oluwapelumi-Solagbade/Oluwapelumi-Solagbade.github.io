@@ -36,47 +36,64 @@
     <h1>Spatial mapping of the glial neurogenic niche</h1>
     <p class="lede">An end-to-end computational study of Allen Brain Cell Atlas
     MERFISH data, mapping the healthy hippocampal niche across a 65,000-cell
-    cohort &mdash; and finding that the glia around the neurogenic zone are
-    arranged by a rule, not at random.</p>
+    cohort. The glia around the neurogenic zone turn out to be arranged by a
+    rule rather than at random.</p>
   </div>
 
   <div class="measure">
     <h2>The question</h2>
     <p>Most work on the hippocampal neurogenic niche is framed by what goes
-    wrong in it. I wanted the baseline: in a healthy brain, how are glial cells
+    wrong in it. I wanted the baseline. In a healthy brain, how are glial cells
     positioned relative to the neurogenic zone, and is that arrangement
     structured enough to be called a rule?</p>
 
-    <p>The data existed &mdash; the Allen Brain Cell Atlas MERFISH release
-    &mdash; and had not, as far as I could find, been analysed with that
-    question in mind.</p>
+    <p>The data already existed in the Allen Brain Cell Atlas MERFISH release,
+    and as far as I could find nobody had analysed it with that question in
+    mind.</p>
 
     <h2>What I did</h2>
     <p>I conceptualised and ran the whole analysis: a custom Python pipeline in
     scanpy and squidpy over a 65,000-cell cohort, from quality control through
     cell-type assignment to spatial neighbourhood statistics. Then differential
-    gene expression and GO enrichment to work out which genes distinguish the
+    gene expression and GO enrichment, to work out which genes distinguish the
     cells sitting at the boundary.</p>
 
-    <div class="finding">The glia bounding the neurogenic zone are
-    spatially organised rather than randomly distributed, and the cells at that
-    boundary are transcriptionally distinct &mdash; which argues the niche is an
-    active structure rather than passive scaffolding.</div>
+    <div class="finding">The glia bounding the neurogenic zone are spatially
+    organised rather than randomly distributed, and the cells at that boundary
+    are transcriptionally distinct. That argues the niche is an active structure
+    rather than passive scaffolding.</div>
 
-    <h2>Why it's released</h2>
+    <h2>Why it ships as an app</h2>
     <p>A static figure asks you to accept the author's choice of threshold,
-    cluster resolution and colour scale. The pipeline and processed data are on
-    Zenodo so someone can change those and see whether the claim survives. That
-    felt like the point.</p>
+    cluster resolution and colour scale. So the atlas ships as something you can
+    argue with. Pick the regions, recolour by cell type or by the expression of
+    a single gene, change the point size, and see whether the spatial pattern
+    survives being looked at differently.</p>
+  </div>
 
+  <figure>
+    <a class="plain" href="https://vulcan-spark-hippocampal-glial-atlas.streamlit.app/">
+      <img src="assets/figures/atlas-app.jpg"
+           alt="The atlas app: individual cells plotted at their measured spatial coordinates, coloured by cell type, with region filters and a gene-expression toggle"></a>
+    <figcaption>Every dot is one cell at its measured coordinate. Here CA1 and
+    the dentate gyrus are filtered in and coloured by cell type: DG granule
+    cells form the dense blade at lower right, with astrocyte and microglial
+    populations distributed along the CA1 arc above. The app plots a subsample
+    so it stays responsive in a browser; the analysis itself ran over the full
+    65,000-cell cohort.
+    <a href="https://vulcan-spark-hippocampal-glial-atlas.streamlit.app/">Open the app</a></figcaption>
+  </figure>
+
+  <div class="measure">
     <p class="small">
-      <a href="https://doi.org/10.5281/zenodo.17778234">Zenodo &middot; 10.5281/zenodo.17778234</a><br>
-      <!-- EDIT: add the live app link here if you still host it. -->
+      <a href="https://vulcan-spark-hippocampal-glial-atlas.streamlit.app/">Live app</a>
+      &middot; <a href="https://doi.org/10.5281/zenodo.17778234">Zenodo &middot; 10.5281/zenodo.17778234</a>
     </p>
 
     <p class="small faint" style="margin-top:1.4rem">Presented at the AfInMic
-    International Postgraduate Student Symposium, 2025 &mdash; third place, oral
-    presentation. Conducted at Eagle Research Laboratory, LAUTECH.</p>
+    International Postgraduate Student Symposium, 2025, where it took third
+    place for oral presentation. Conducted at Eagle Research Laboratory,
+    LAUTECH.</p>
   </div>
 
   <hr>
@@ -94,6 +111,7 @@
     <span class="right">
       <a href="https://github.com/Oluwapelumi-Solagbade">GitHub</a> &middot;
       <a href="https://orcid.org/0009-0005-7748-356X">ORCID</a> &middot;
+      <a href="https://scholar.google.com/citations?user=TKXQM0oAAAAJ&amp;hl=en">Scholar</a> &middot;
       <a href="https://www.linkedin.com/in/oluwapelumi-solagbade-46b29b289/">LinkedIn</a>
     </span>
   </div>

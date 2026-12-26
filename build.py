@@ -72,6 +72,7 @@ SHELL = """<!DOCTYPE html>
     <span class="right">
       <a href="https://github.com/Oluwapelumi-Solagbade">GitHub</a> &middot;
       <a href="https://orcid.org/0009-0005-7748-356X">ORCID</a> &middot;
+      <a href="https://scholar.google.com/citations?user=TKXQM0oAAAAJ&amp;hl=en">Scholar</a> &middot;
       <a href="https://www.linkedin.com/in/oluwapelumi-solagbade-46b29b289/">LinkedIn</a>
     </span>
   </div>
@@ -99,26 +100,48 @@ HOME = """
       <h1>Oluwapelumi Solagbade</h1>
       <p class="lede">I'm a medical student at Obafemi Awolowo University and a
       visiting research fellow at Forschungszentrum J&uuml;lich. I work on
-      whether computational claims about the brain, and about patients, hold up
-      when someone checks them.</p>
+      whether what we think we know about the brain holds for the people it was
+      never measured on.</p>
 
-      <p>In practice that has meant asking whether brain-age predictions survive
-      being pooled across 116 scanners, whether a published interpretability
-      result reproduces from its own released code, and whether a clinical AI
-      agent knows when it should refuse to act. The methods differ. The question
-      underneath is the same one.</p>
+      <p>I talk fast. Fast enough that people comment on it, and fast enough
+      that as a child I started wondering what sets the pace. The question never
+      went away. What governs the speed of thought, why some minds adapt where
+      others falter, and what has actually broken when attention or memory
+      starts to go.</p>
 
-      <p>I'll practise medicine in Nigeria. Nearly every model and benchmark I
-      work with was built elsewhere, on other people's data, against other
-      people's institutional norms. Whether any of it transfers is an empirical
-      question that mostly hasn't been asked, and it is most of what interests
-      me.</p>
+      <p>Right now I work on brain-age models: systems that estimate how old a
+      brain looks and flag when it looks older than it should. They do well on
+      the cohorts they were built from, which are almost entirely European and
+      North American. My project asks what happens when you point one at a
+      Nigerian clinical cohort, and whether the standard corrections are enough
+      to make the comparison mean anything.</p>
+
+      <p>That is the thread through most of what I do. Nearly every model,
+      benchmark and reference curve in neuroscience was built somewhere else,
+      on other people's data, against other people's norms. Whether any of it
+      transfers is an empirical question that mostly has not been asked. I will
+      practise medicine in Nigeria, so for me it is not an abstract one.</p>
+
+      <p>Longer term I want to work across scales, because cognition is not
+      visible at any single one. Genomics tells you about risk. Imaging tells
+      you about structure. Neither tells you why one person's attention slipped
+      last Tuesday, and that gap is where the interesting problems live.</p>
+
+      <p>I have published seven papers and reports, one of them in
+      <em>The Lancet</em>. After medical school the plan is a PhD, then a
+      neurology residency, then a lab of my own: I want to think like an
+      engineer, investigate like a scientist and see patients like a doctor,
+      and I have not found a shorter route to all three. Eventually I would
+      like to build an institute that works the way the better AI labs do,
+      where compute, money and clinical access sit in the same building.</p>
+
+      <p>Discovery that reaches nobody is half the work. The part I keep coming
+      back to is whether a method still runs on the infrastructure a Nigerian
+      teaching hospital actually has.</p>
     </div>
 
-    <!-- Square headshot at assets/portrait.jpg, then delete the <div> below
-         and uncomment the <img>. About 800x800 is plenty. -->
-    <!-- <img class="portrait" src="assets/portrait.jpg" alt="Oluwapelumi Solagbade"> -->
-    <div class="portrait portrait-note">Add a square photo at<br><code>assets/portrait.jpg</code></div>
+    <img class="portrait" src="assets/portrait.jpg"
+         alt="Oluwapelumi Solagbade">
   </div>
 
   <hr>
@@ -140,6 +163,42 @@ HOME = """
         alone and that isn't evidence.</p>
         <p class="small faint">This section is accurate as of the date in the
         footer. If it's stale, so is everything else here.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <section>
+    <div class="cols">
+      <div class="side">Research</div>
+      <div class="measure">
+
+        <h3 style="margin-top:0">Whether findings transfer</h3>
+        <p>Normative models, benchmarks and reference curves in neuroscience are
+        built on cohorts that are overwhelmingly European and North American.
+        I work on what happens when you apply them elsewhere: brain-age across
+        five cohorts including a Nigerian clinical one, and EEG brain-age in
+        Nigerian adults recorded on low-cost hardware.</p>
+        <p class="small"><a href="harmonisation.html">Brain-age across 116 scanners</a>
+        &middot; <a href="publications.html">EEG brain-age in African populations</a></p>
+
+        <h3>Knowing when a system should not act</h3>
+        <p>An agent that carries out every instruction it is given is dangerous
+        in a clinic. I build evaluations for the decision underneath the task
+        &mdash; act, ask, decline or escalate &mdash; and for whether the norms
+        that decision rests on are the same in every health system.</p>
+        <p class="small"><a href="ambit.html">AMBIT</a>
+        &middot; <a href="writing-abstain.html">Models can refuse, but they can't decline</a></p>
+
+        <h3>Making results checkable</h3>
+        <p>Most of the work in a computational result is in whether someone else
+        can get it back. I release pipelines and data rather than figures, track
+        provenance through DataLad and containers, and write up replications
+        that didn't reproduce.</p>
+        <p class="small"><a href="atlas.html">Glial niche atlas</a>
+        &middot; <a href="writing-replication.html">A replication that didn't reproduce</a></p>
+
       </div>
     </div>
   </section>
@@ -181,7 +240,8 @@ HOME = """
           and the neurogenic zone.</p>
           <div class="meta"><span>2025</span><span>Zenodo</span><span>Third place, AfInMic Symposium</span></div>
           <div class="tags"><span class="tag">Spatial transcriptomics</span><span class="tag">MERFISH</span><span class="tag">scanpy / squidpy</span></div>
-          <p class="small" style="margin-top:0.7rem"><a href="https://doi.org/10.5281/zenodo.17778234">Zenodo &middot; 10.5281/zenodo.17778234</a></p>
+          <p class="small" style="margin-top:0.7rem"><a href="https://vulcan-spark-hippocampal-glial-atlas.streamlit.app/">Live app</a>
+          &middot; <a href="https://doi.org/10.5281/zenodo.17778234">Zenodo</a></p>
         </div>
 
         <div class="item">
@@ -247,61 +307,51 @@ HOME = """
     <div class="cols">
       <div class="side">Elsewhere</div>
       <div>
-        <p class="measure small faint" style="margin-bottom:1.3rem">Places the
-        work has taken me. Replace each placeholder with the image named under
-        it, and write a caption that says what you were doing &mdash; not where
-        the photo was taken.</p>
-
         <div class="strip">
 
           <div class="shot"><figure>
-            <!-- <img src="assets/photos/aaic.jpg" alt="Presenting at AAIC, London"> -->
-            <div class="ph">assets/photos/<br>aaic.jpg</div>
-            <figcaption>Presenting the hippocampal niche work.
-            <span class="where">AAIC, London &middot; 2026</span></figcaption>
+            <img src="assets/photos/oxford.jpg" loading="lazy"
+                 alt="Giving a flash talk on EEG brain-age modelling">
+            <figcaption>Flash talk on EEG brain-age modelling in African
+            populations, at the OPM-FLUX magnetoencephalography workshop.
+            <span class="where">St Catherine&rsquo;s College, Oxford &middot; July 2026</span></figcaption>
           </figure></div>
 
           <div class="shot"><figure>
-            <!-- <img src="assets/photos/oxford.jpg" alt="OPM-FLUX MEG workshop, Oxford"> -->
-            <div class="ph">assets/photos/<br>oxford.jpg</div>
-            <figcaption>OPM-FLUX magnetoencephalography toolkit workshop.
-            <span class="where">St Catherine&rsquo;s College, Oxford &middot; 2026</span></figcaption>
+            <img src="assets/photos/hegemann.jpg" loading="lazy"
+                 alt="With Peter Hegemann">
+            <figcaption>With Peter Hegemann, whose work on channelrhodopsin
+            made optogenetics possible.
+            <span class="where">Falling Walls, Berlin &middot; November 2026</span></figcaption>
           </figure></div>
 
           <div class="shot"><figure>
-            <!-- <img src="assets/photos/cambridge.jpg" alt="Cambridge"> -->
-            <div class="ph">assets/photos/<br>cambridge.jpg</div>
-            <figcaption><!-- EDIT: one line on what you were there for -->
-            <span class="where">Cambridge</span></figcaption>
+            <img src="assets/photos/japan.jpg" loading="lazy"
+                 alt="RIKEN CBS Summer Program cohort">
+            <figcaption>The RIKEN CBS Summer Program cohort.
+            <span class="where">Wako, Japan &middot; 2026</span></figcaption>
           </figure></div>
 
           <div class="shot"><figure>
-            <!-- <img src="assets/photos/japan.jpg" alt="Japan"> -->
-            <div class="ph">assets/photos/<br>japan.jpg</div>
-            <figcaption><!-- EDIT: one line on what you were there for -->
-            <span class="where">Japan</span></figcaption>
+            <img src="assets/photos/julich.jpg" loading="lazy"
+                 alt="The INM-7 group">
+            <figcaption>The INM-7 group, on the ice.
+            <span class="where">J&uuml;lich &middot; December 2026</span></figcaption>
           </figure></div>
 
           <div class="shot"><figure>
-            <!-- <img src="assets/photos/julich.jpg" alt="INM-7, Forschungszentrum Jülich"> -->
-            <div class="ph">assets/photos/<br>julich.jpg</div>
-            <figcaption>Where the brain-age work happens.
-            <span class="where">INM-7, J&uuml;lich &middot; 2026&ndash;27</span></figcaption>
-          </figure></div>
-
-          <div class="shot"><figure>
-            <!-- <img src="assets/photos/hagerman.jpg" alt=""> -->
-            <div class="ph">assets/photos/<br>hagerman.jpg</div>
-            <figcaption><!-- EDIT: who this is and why the meeting mattered.
-            A name alone reads as a trophy; a sentence about what you talked
-            about reads as a researcher. -->
-            <span class="where">EDIT: where and when</span></figcaption>
+            <img src="assets/photos/oau.jpg" loading="lazy"
+                 alt="Classmates after the last exam before the research year">
+            <figcaption>The last exam before my research year, with the people
+            I sat it beside.
+            <span class="where">College of Health Sciences, OAU &middot; September 2026</span></figcaption>
           </figure></div>
 
         </div>
       </div>
     </div>
   </section>
+
 
   <hr>
 
@@ -322,9 +372,8 @@ HOME = """
         </div>
         <div class="repo">
           <a class="name" href="#">worm-tracker</a>
-          <p>Automated multi-worm counting for behavioural assays &mdash;
-          OpenCV with a Kalman filter, Hungarian assignment and trajectory
-          smoothing. <span class="faint">EDIT: link, or remove.</span></p>
+          <p>Automated multi-worm counting for behavioural assays: OpenCV with
+          a Kalman filter, Hungarian assignment and trajectory smoothing. <span class="faint">EDIT: link, or remove.</span></p>
         </div>
         <p class="small faint" style="margin-top:1.1rem">More on
         <a href="https://github.com/Oluwapelumi-Solagbade">GitHub</a>.</p>
@@ -346,8 +395,8 @@ HOME = """
           <a href="mailto:solagbadepelumi@gmail.com">solagbadepelumi@gmail.com</a><br>
           <a href="https://github.com/Oluwapelumi-Solagbade">GitHub</a> &middot;
           <a href="https://orcid.org/0009-0005-7748-356X">ORCID</a> &middot;
-          <a href="https://www.linkedin.com/in/oluwapelumi-solagbade-46b29b289/">LinkedIn</a> &middot;
-          <a href="assets/cv.pdf">CV (PDF)</a>
+          <a href="https://scholar.google.com/citations?user=TKXQM0oAAAAJ&amp;hl=en">Google Scholar</a> &middot;
+          <a href="https://www.linkedin.com/in/oluwapelumi-solagbade-46b29b289/">LinkedIn</a>
         </p>
       </div>
     </div>
@@ -448,47 +497,64 @@ ATLAS = """
     <h1>Spatial mapping of the glial neurogenic niche</h1>
     <p class="lede">An end-to-end computational study of Allen Brain Cell Atlas
     MERFISH data, mapping the healthy hippocampal niche across a 65,000-cell
-    cohort &mdash; and finding that the glia around the neurogenic zone are
-    arranged by a rule, not at random.</p>
+    cohort. The glia around the neurogenic zone turn out to be arranged by a
+    rule rather than at random.</p>
   </div>
 
   <div class="measure">
     <h2>The question</h2>
     <p>Most work on the hippocampal neurogenic niche is framed by what goes
-    wrong in it. I wanted the baseline: in a healthy brain, how are glial cells
+    wrong in it. I wanted the baseline. In a healthy brain, how are glial cells
     positioned relative to the neurogenic zone, and is that arrangement
     structured enough to be called a rule?</p>
 
-    <p>The data existed &mdash; the Allen Brain Cell Atlas MERFISH release
-    &mdash; and had not, as far as I could find, been analysed with that
-    question in mind.</p>
+    <p>The data already existed in the Allen Brain Cell Atlas MERFISH release,
+    and as far as I could find nobody had analysed it with that question in
+    mind.</p>
 
     <h2>What I did</h2>
     <p>I conceptualised and ran the whole analysis: a custom Python pipeline in
     scanpy and squidpy over a 65,000-cell cohort, from quality control through
     cell-type assignment to spatial neighbourhood statistics. Then differential
-    gene expression and GO enrichment to work out which genes distinguish the
+    gene expression and GO enrichment, to work out which genes distinguish the
     cells sitting at the boundary.</p>
 
-    <div class="finding">The glia bounding the neurogenic zone are
-    spatially organised rather than randomly distributed, and the cells at that
-    boundary are transcriptionally distinct &mdash; which argues the niche is an
-    active structure rather than passive scaffolding.</div>
+    <div class="finding">The glia bounding the neurogenic zone are spatially
+    organised rather than randomly distributed, and the cells at that boundary
+    are transcriptionally distinct. That argues the niche is an active structure
+    rather than passive scaffolding.</div>
 
-    <h2>Why it's released</h2>
+    <h2>Why it ships as an app</h2>
     <p>A static figure asks you to accept the author's choice of threshold,
-    cluster resolution and colour scale. The pipeline and processed data are on
-    Zenodo so someone can change those and see whether the claim survives. That
-    felt like the point.</p>
+    cluster resolution and colour scale. So the atlas ships as something you can
+    argue with. Pick the regions, recolour by cell type or by the expression of
+    a single gene, change the point size, and see whether the spatial pattern
+    survives being looked at differently.</p>
+  </div>
 
+  <figure>
+    <a class="plain" href="https://vulcan-spark-hippocampal-glial-atlas.streamlit.app/">
+      <img src="assets/figures/atlas-app.jpg"
+           alt="The atlas app: individual cells plotted at their measured spatial coordinates, coloured by cell type, with region filters and a gene-expression toggle"></a>
+    <figcaption>Every dot is one cell at its measured coordinate. Here CA1 and
+    the dentate gyrus are filtered in and coloured by cell type: DG granule
+    cells form the dense blade at lower right, with astrocyte and microglial
+    populations distributed along the CA1 arc above. The app plots a subsample
+    so it stays responsive in a browser; the analysis itself ran over the full
+    65,000-cell cohort.
+    <a href="https://vulcan-spark-hippocampal-glial-atlas.streamlit.app/">Open the app</a></figcaption>
+  </figure>
+
+  <div class="measure">
     <p class="small">
-      <a href="https://doi.org/10.5281/zenodo.17778234">Zenodo &middot; 10.5281/zenodo.17778234</a><br>
-      <!-- EDIT: add the live app link here if you still host it. -->
+      <a href="https://vulcan-spark-hippocampal-glial-atlas.streamlit.app/">Live app</a>
+      &middot; <a href="https://doi.org/10.5281/zenodo.17778234">Zenodo &middot; 10.5281/zenodo.17778234</a>
     </p>
 
     <p class="small faint" style="margin-top:1.4rem">Presented at the AfInMic
-    International Postgraduate Student Symposium, 2025 &mdash; third place, oral
-    presentation. Conducted at Eagle Research Laboratory, LAUTECH.</p>
+    International Postgraduate Student Symposium, 2025, where it took third
+    place for oral presentation. Conducted at Eagle Research Laboratory,
+    LAUTECH.</p>
   </div>
 
   <hr>
@@ -800,8 +866,9 @@ PUBS = """
     <h1>Publications</h1>
     <p class="lede">Author position is stated on every entry, because readers
     look for it and assume the worst when it isn't there.</p>
-    <p class="small faint">ORCID
-    <a href="https://orcid.org/0009-0005-7748-356X">0009-0005-7748-356X</a></p>
+    <p class="small faint">
+    <a href="https://orcid.org/0009-0005-7748-356X">ORCID</a> &middot;
+    <a href="https://scholar.google.com/citations?user=TKXQM0oAAAAJ&amp;hl=en">Google Scholar</a></p>
   </div>
 
   <section>
@@ -860,7 +927,8 @@ PUBS = """
           <p>MERFISH analysis of the mouse hippocampus across a 65,000-cell
           cohort. Third place, oral presentation.</p>
           <div class="meta"><span>AfInMic Symposium</span><span>First author</span></div>
-          <p class="small"><a href="https://doi.org/10.5281/zenodo.17778234">Zenodo &middot; 10.5281/zenodo.17778234</a>
+          <p class="small"><a href="https://vulcan-spark-hippocampal-glial-atlas.streamlit.app/">Live app</a>
+          &middot; <a href="https://doi.org/10.5281/zenodo.17778234">Zenodo</a>
           &middot; <a href="atlas.html">Project page</a></p>
         </div>
 
@@ -900,6 +968,40 @@ PUBS = """
 
   <section>
     <div class="cols">
+      <div class="side">Talks</div>
+      <div>
+        <div class="strip" style="margin-bottom:1.6rem">
+
+          <div class="shot"><figure>
+            <a class="plain" href="https://www.youtube.com/live/zCsowpGfx-o">
+              <img src="assets/talks/whs.jpg" loading="lazy"
+                   alt="Speaking at the World Health Summit"></a>
+            <figcaption><strong>The future of health promotion: reimagining the
+            Ottawa Charter for mental well-being and resilience</strong>
+            <span class="where">World Health Summit, Berlin &middot; 2026 &middot;
+            <a href="https://www.youtube.com/live/zCsowpGfx-o">Recording</a></span></figcaption>
+          </figure></div>
+
+          <div class="shot"><figure>
+            <a class="plain" href="https://youtu.be/b_9bd_N9RRw">
+              <img src="assets/talks/dth.jpg" loading="lazy"
+                   alt="DTH-Lab research fellows dissemination series"></a>
+            <figcaption><strong>Healthy digital diets: a review of existing
+            guidelines for young people&rsquo;s technology use</strong>
+            <span class="where">DTH-Lab Research Fellows Dissemination Series
+            &middot; March 2026 &middot;
+            <a href="https://youtu.be/b_9bd_N9RRw">Recording</a></span></figcaption>
+          </figure></div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <section>
+    <div class="cols">
       <div class="side">Conference<br>presentations</div>
       <div class="measure">
         <ul class="clean">
@@ -929,8 +1031,7 @@ CV = """
     <h1>CV</h1>
     <p class="lede">The full record. The <a href="index.html">homepage</a> has
     the four things I'd actually want you to read, and
-    <a href="publications.html">Publications</a> has the papers.</p>
-    <p class="small"><a href="assets/cv.pdf">Download as PDF</a></p>
+    <a href="publications.html">Publications</a> has the papers and talks.</p>
   </div>
 
   <section>
@@ -1029,9 +1130,9 @@ CV = """
           National Brain Research Centre, Manesar, 2026. Fully funded.</li>
           <li><strong>AAIC Travel Fellowship</strong> &mdash; 2026.</li>
         </ul>
-        <p class="small faint">Eight, not thirty. The complete list is in the
-        <a href="assets/cv.pdf">PDF</a>; a long one on a web page reads as
-        padding and makes the strong entries look like the weak ones.</p>
+        <p class="small faint">Eight, not thirty. A long list on a web page
+        reads as padding and makes the strong entries look like the weak
+        ones.</p>
       </div>
     </div>
   </section>
@@ -1092,6 +1193,7 @@ CV = """
           <a href="mailto:solagbadepelumi@gmail.com">solagbadepelumi@gmail.com</a><br>
           <a href="https://github.com/Oluwapelumi-Solagbade">GitHub</a> &middot;
           <a href="https://orcid.org/0009-0005-7748-356X">ORCID</a> &middot;
+          <a href="https://scholar.google.com/citations?user=TKXQM0oAAAAJ&amp;hl=en">Google Scholar</a> &middot;
           <a href="https://www.linkedin.com/in/oluwapelumi-solagbade-46b29b289/">LinkedIn</a>
         </p>
       </div>

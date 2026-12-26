@@ -210,12 +210,12 @@ footer.bottom .right { margin-left: auto; }
    caption that says something. Square crops so the row stays even. */
 
 .strip {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-  gap: 1.1rem; margin-top: 0.4rem;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1.4rem 1.2rem; margin-top: 0.4rem;
 }
 .shot figure { margin: 0; }
 .shot img {
-  width: 100%; aspect-ratio: 1; object-fit: cover; display: block;
+  width: 100%; aspect-ratio: 3/2; object-fit: cover; display: block;
   border: 1px solid var(--line); border-radius: 3px;
   filter: saturate(0.92); transition: filter .25s;
 }

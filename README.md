@@ -43,16 +43,15 @@ source can read them. Delete each one as you fill it in.
 
 ## Photos
 
-- `assets/portrait.jpg` — square headshot, around 800×800. Then open
-  `build.py`, find the `portrait-note` div in `HOME`, delete it, and uncomment
-  the `<img>` line above it.
-- `assets/cv.pdf` — your CV, linked from the homepage and the CV page.
+- `assets/portrait.jpg` — done, 900×900, 120 KB.
+- `assets/photos/` — five images, 1400×933, all under 270 KB. To add another,
+  crop to 3:2 and keep it under about 300 KB, then copy one of the `.shot`
+  blocks in `build.py`.
+- `assets/cv.pdf` — still needed. Linked from the homepage and the CV page.
 
-For the Oxford, Japan and Germany photos you mentioned: they'd sit badly on the
-pages as they stand, because every section is currently doing one job. If you
-want them, the natural home is a short "Elsewhere" or "Field notes" section at
-the bottom of the homepage — three or four images with one line of caption
-each, not a gallery. Say the word and I'll add it.
+Captions say what was happening, not where the photo was taken. Keep that rule
+if you add more — "Flash talk on EEG brain-age modelling" earns its place;
+"Oxford, 2026" doesn't.
 
 ## Keeping it alive
 
