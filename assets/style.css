@@ -395,3 +395,41 @@ html { scroll-padding-top: 5.5rem; }
 .edu .where { font-weight: 600; }
 .edu .what { color: var(--ink-soft); font-size: 0.95rem; }
 .edu .when { color: var(--ink-faint); font-size: 0.85rem; margin-top: 0.15rem; }
+
+/* ------------------------------------------------- justified prose */
+/* Flush on both edges. Only works without rivers of white space if the
+   browser may hyphenate, so the two go together; lang="en" on <html>
+   is what makes hyphens: auto do anything. */
+
+.measure > p,
+.area p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+
+/* Short lines justify badly: one long word can stretch a whole line.
+   Keep metadata, captions and link rows ragged. */
+.measure > p.small,
+.measure > p.faint,
+.meta, figcaption, .edu .what, .tagline { text-align: left; hyphens: manual; }
+
+/* ----------------------------------------------- awards and record */
+/* Two lines per entry: what it was, then who gave it and when. No prose. */
+
+.record { margin: 0; padding: 0; list-style: none; }
+.record li {
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: 1.2rem; padding: 0.72rem 0; border-top: 1px solid var(--line);
+}
+.record li:first-child { border-top: none; }
+.record .what { font-weight: 600; font-size: 0.97rem; }
+.record .org  { color: var(--ink-faint); font-size: 0.86rem; margin-top: 0.12rem; }
+.record .when { color: var(--ink-faint); font-size: 0.86rem; white-space: nowrap;
+                font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) {
+  .record li { flex-direction: column; gap: 0.1rem; }
+  .record .when { white-space: normal; }
+}
+
+.subhead {
+  font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.1em;
+  font-weight: 600; color: var(--ink-faint); margin: 2.2rem 0 0.7rem;
+}
+.subhead:first-child { margin-top: 0; }

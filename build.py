@@ -1124,8 +1124,8 @@ PUBS = """
 CV = """
   <div class="measure">
     <h1>CV</h1>
-    <p class="lede">The full record. The <a href="index.html">homepage</a> has
-    the four things I'd actually want you to read, and
+    <p class="lede">The record, kept short. The
+    <a href="index.html">homepage</a> has the work worth reading about and
     <a href="publications.html">Publications</a> has the papers and talks.</p>
   </div>
 
@@ -1133,11 +1133,14 @@ CV = """
     <div class="cols">
       <div class="side">Education</div>
       <div class="measure">
-        <ul class="clean">
-          <li><strong>MBChB</strong>, College of Health Sciences, Obafemi
-          Awolowo University, Ile-Ife &mdash; 2024&ndash;2029, currently on an
-          approved research year.
-          <div class="meta"><span>Preclinical CGPA 4.84/5.00</span><span>Distinction in Human Physiology, Phase 1</span></div></li>
+        <ul class="record">
+          <li>
+            <div>
+              <div class="what">Obafemi Awolowo University</div>
+              <div class="org">MBChB, College of Health Sciences. Ile-Ife, Nigeria.</div>
+            </div>
+            <div class="when">2024&ndash;2029</div>
+          </li>
         </ul>
       </div>
     </div>
@@ -1147,55 +1150,70 @@ CV = """
     <div class="cols">
       <div class="side">Research</div>
       <div class="measure">
-        <ul class="clean">
-          <li><strong>Visiting Research Fellow</strong> &mdash; INM-7,
-          Forschungszentrum J&uuml;lich. Sept 2026 &ndash; Mar 2027. PI: Prof.
-          Dr. Simon Eickhoff. Brain-age harmonisation across five cohorts;
-          BIDS conversion and DataLad provenance for 873 clinical scans.
-          <a href="harmonisation.html">More</a></li>
-
-          <li><strong>Research Assistant, Neuroinformatics</strong> &mdash;
-          Pestilli Lab, University of Texas at Austin. Jun &ndash; Dec 2025.
-          BIDS preprocessing for the EDSD and ASPIRE datasets on NeuroDesk;
-          Python automation for statistical log extraction.</li>
-
-          <li><strong>Student Researcher</strong> &mdash; Applied AI and
-          Robotics Lab, Obafemi Awolowo University. Jun 2025 &ndash; present.
-          An open-access EEG dataset from indigenous African populations for
-          schizophrenia research; mismatch negativity as a diagnostic measure.</li>
-
-          <li><strong>Student Researcher</strong> &mdash; Medical Artificial
-          Intelligence Laboratory, Lagos (CONNexin). Aug 2025 &ndash; present.
-          Longitudinal cortical and subcortical volumes in PREVENT-AD.</li>
-
-          <li><strong>Research Fellow</strong> &mdash; Digital Transformations
-          for Health Lab, University of Geneva (remote). May 2025 &ndash; Aug
-          2026. Thematic analysis of 36 guidelines on youth digital technology
-          use.</li>
-
-          <li><strong>Student Researcher</strong> &mdash; Laboratory of
-          Experimental and Translational Neurobiology, UNIMED. Sept &ndash; Oct
-          2025. Heavy-metal neurotoxicity in <em>C. elegans</em> models; built
-          an automated multi-worm tracker in OpenCV with Kalman filtering and
-          Hungarian assignment.</li>
-
-          <li><strong>Student Researcher</strong> &mdash; Eagle Research
-          Laboratory, LAUTECH. Aug &ndash; Oct 2025. The MERFISH hippocampal
-          niche study, plus behavioural work on Nigerian medicinal plants in
-          Parkinson's models. <a href="atlas.html">More</a></li>
-
-          <li><strong>Research Lead</strong> &mdash; Mission BRAIN Neurosurgery
-          Research Fellowship. Oct 2023 &ndash; Aug 2025. Led nine researchers
-          on systematic reviews and meta-analyses of neurosurgical access and
-          outcomes in Africa.</li>
-
-          <li><strong>Trainee</strong> &mdash; Neuromatch Academy,
-          Computational Neuroscience. Jul 2025. Decoding licking behaviour from
-          sparse neural population activity.</li>
-
-          <li><strong>Incoming</strong> &mdash; MANIFOLD lab, University College
-          London, from June 2027. Robustness of machine-learning predictions of
-          Parkinson's progression to analytic choices. With James Cole.</li>
+        <ul class="record">
+          <li>
+            <div>
+              <div class="what">Forschungszentrum J&uuml;lich, INM-7</div>
+              <div class="org">Visiting Research Fellow. Brain-age harmonisation across five cohorts.</div>
+            </div>
+            <div class="when">2026&ndash;27</div>
+          </li>
+          <li>
+            <div>
+              <div class="what">University College London, MANIFOLD Lab</div>
+              <div class="org">Incoming. Robustness of Parkinson&rsquo;s progression models.</div>
+            </div>
+            <div class="when">from 2027</div>
+          </li>
+          <li>
+            <div>
+              <div class="what">University of Texas at Austin, Pestilli Lab</div>
+              <div class="org">Research Assistant, neuroinformatics.</div>
+            </div>
+            <div class="when">2025</div>
+          </li>
+          <li>
+            <div>
+              <div class="what">Medical Artificial Intelligence Laboratory, Lagos</div>
+              <div class="org">Student Researcher, CONNexin programme.</div>
+            </div>
+            <div class="when">2025&ndash;</div>
+          </li>
+          <li>
+            <div>
+              <div class="what">Applied AI and Robotics Lab, Obafemi Awolowo University</div>
+              <div class="org">Student Researcher. EEG in schizophrenia.</div>
+            </div>
+            <div class="when">2025&ndash;</div>
+          </li>
+          <li>
+            <div>
+              <div class="what">Digital Transformations for Health Lab, University of Geneva</div>
+              <div class="org">Research Fellow, remote.</div>
+            </div>
+            <div class="when">2025&ndash;26</div>
+          </li>
+          <li>
+            <div>
+              <div class="what">Eagle Research Laboratory, LAUTECH</div>
+              <div class="org">Student Researcher. The hippocampal niche study.</div>
+            </div>
+            <div class="when">2025</div>
+          </li>
+          <li>
+            <div>
+              <div class="what">Laboratory of Experimental and Translational Neurobiology, UNIMED</div>
+              <div class="org">Student Researcher. Heavy-metal neurotoxicity.</div>
+            </div>
+            <div class="when">2025</div>
+          </li>
+          <li>
+            <div>
+              <div class="what">Mission BRAIN Neurosurgery Research Fellowship</div>
+              <div class="org">Research Lead, team of nine.</div>
+            </div>
+            <div class="when">2023&ndash;25</div>
+          </li>
         </ul>
       </div>
     </div>
@@ -1203,31 +1221,59 @@ CV = """
 
   <section>
     <div class="cols">
-      <div class="side">Selected<br>awards</div>
+      <div class="side">Awards</div>
       <div class="measure">
-        <ul class="clean">
-          <li><strong>Bayer Foundation Scientific Fellowship</strong> &mdash;
-          &euro;10,000, 2026. Funds the research year at J&uuml;lich.</li>
-          <li><strong>OPM-FLUX MEG Toolkit Workshop</strong> &mdash; St
-          Catherine's College, University of Oxford, 2026.</li>
-          <li><strong>Provost Award for Research, Innovation and Professional
-          Development</strong> &mdash; OAU College of Health Sciences, 2026.</li>
-          <li><strong>Global Surgery Slingshot Fellowship</strong> &mdash; Kerry
-          Murphy Healey Center, Babson College, 2025. One of 20 innovators
-          selected worldwide.</li>
-          <li><strong>DTH-Lab Research Stipend</strong> &mdash; $2,500,
-          University of Geneva, 2025. Eight fellows from over 1,000
-          applicants.</li>
-          <li><strong>Wells Mountain Initiative Merit Scholarship</strong>
-          &mdash; $3,000, 2024&ndash;2029. One of 102 students from 55
-          countries.</li>
-          <li><strong>IBRO Neuroimaging in Neuroscience School</strong> &mdash;
-          National Brain Research Centre, Manesar, 2026. Fully funded.</li>
-          <li><strong>AAIC Travel Fellowship</strong> &mdash; 2026.</li>
+
+        <div class="subhead">Fellowships and scholarships</div>
+        <ul class="record">
+          <li><div>
+            <div class="what">Bayer Foundation Scientific Fellowship</div>
+            <div class="org">Bayer Foundation, &euro;10,000</div>
+          </div><div class="when">2026</div></li>
+          <li><div>
+            <div class="what">Global Surgery Slingshot Fellowship</div>
+            <div class="org">Kerry Murphy Healey Center, Babson College. One of 20 worldwide.</div>
+          </div><div class="when">2025</div></li>
+          <li><div>
+            <div class="what">Research Stipend</div>
+            <div class="org">Digital Transformations for Health Lab, University of Geneva. Eight fellows from over 1,000.</div>
+          </div><div class="when">2025</div></li>
+          <li><div>
+            <div class="what">Merit Scholarship</div>
+            <div class="org">Wells Mountain Initiative. One of 102 students from 55 countries.</div>
+          </div><div class="when">2024</div></li>
+          <li><div>
+            <div class="what">Jim Leach Mastercard Fellowship</div>
+            <div class="org">Mastercard Foundation</div>
+          </div><div class="when">2024</div></li>
         </ul>
-        <p class="small faint">Eight, not thirty. A long list on a web page
-        reads as padding and makes the strong entries look like the weak
-        ones.</p>
+
+        <div class="subhead">Awards and selections</div>
+        <ul class="record">
+          <li><div>
+            <div class="what">Provost Award for Research, Innovation and Professional Development</div>
+            <div class="org">Obafemi Awolowo University, College of Health Sciences</div>
+          </div><div class="when">2026</div></li>
+          <li><div>
+            <div class="what">OPM-FLUX Magnetoencephalography Toolkit Workshop</div>
+            <div class="org">St Catherine&rsquo;s College, University of Oxford</div>
+          </div><div class="when">2026</div></li>
+          <li><div>
+            <div class="what">IBRO Neuroimaging in Neuroscience School</div>
+            <div class="org">National Brain Research Centre, Manesar. Fully funded.</div>
+          </div><div class="when">2026</div></li>
+          <li><div>
+            <div class="what">Travel Fellowship</div>
+            <div class="org">Alzheimer&rsquo;s Association International Conference</div>
+          </div><div class="when">2026</div></li>
+          <li><div>
+            <div class="what">Third place, oral presentation</div>
+            <div class="org">AfInMic International Postgraduate Student Symposium</div>
+          </div><div class="when">2025</div></li>
+        </ul>
+
+        <p class="small faint" style="margin-top:1.2rem">Ten, not thirty. The
+        rest are in the full CV, available on request.</p>
       </div>
     </div>
   </section>
@@ -1236,14 +1282,19 @@ CV = """
     <div class="cols">
       <div class="side">Leadership</div>
       <div class="measure">
-        <ul class="clean">
-          <li><strong>Co-founder and Director</strong>, NeuroAspire &mdash; Aug
-          2024 to present. Neuroscience workshops, bootcamps and mentoring for
-          high school students across Nigeria; over 200 reached directly.</li>
-          <li><strong>Team Lead</strong>, Neurogenomics Interest Group B,
-          CoGSAYR &mdash; Sept 2024 to present.</li>
-          <li><strong>Ambassador</strong>, NeuroSeed BCI Expo &mdash; 2024. Led
-          the OAU delegation.</li>
+        <ul class="record">
+          <li><div>
+            <div class="what"><a href="https://neuroaspire.vercel.app/">NeuroAspire</a></div>
+            <div class="org">Co-founder and Director. Neuroscience workshops and mentoring for over 200 students across Nigeria.</div>
+          </div><div class="when">2024&ndash;</div></li>
+          <li><div>
+            <div class="what">Neurogenomics Interest Group B, CoGSAYR</div>
+            <div class="org">Team Lead</div>
+          </div><div class="when">2024&ndash;</div></li>
+          <li><div>
+            <div class="what">NeuroSeed BCI Expo</div>
+            <div class="org">Ambassador. Led the Obafemi Awolowo University delegation.</div>
+          </div><div class="when">2024</div></li>
         </ul>
       </div>
     </div>
@@ -1253,18 +1304,12 @@ CV = """
     <div class="cols">
       <div class="side">Methods</div>
       <div class="measure">
-        <p>Python for analysis and pipeline work &mdash; NumPy, pandas, scipy,
-        scikit-learn, nibabel, scanpy, squidpy, MNE-Python, PyTorch, OpenCV. R
-        and shell where they fit better.</p>
-        <p>Neuroimaging in BIDS with FreeSurfer, FastSurfer, FSL, CAT12 and
-        MRIQC; reproducibility through DataLad provenance and Singularity
-        containers built from definition files; jobs on an HTCondor cluster.</p>
-        <p>Wet lab and in vivo work: rodent handling and transcardiac perfusion,
-        behavioural tracking in ANY-maze, <em>C. elegans</em> assays, IHC and
-        PCR.</p>
-        <p class="small faint">Written as prose on purpose. A tag cloud of forty
-        tools tells a reader nothing about which ones you can use under
-        pressure.</p>
+        <p>Python for analysis and pipelines, with R and shell where they suit
+        the job better. Neuroimaging in BIDS through FreeSurfer, FastSurfer, FSL
+        and MRIQC, made reproducible with DataLad and Singularity, running on an
+        HTCondor cluster. EEG in MNE-Python. Spatial transcriptomics in scanpy
+        and squidpy. Some wet lab and in vivo work: rodent handling and
+        perfusion, behavioural tracking, <em>C. elegans</em> assays.</p>
       </div>
     </div>
   </section>
