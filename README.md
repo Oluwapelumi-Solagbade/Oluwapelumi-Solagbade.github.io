@@ -66,13 +66,23 @@ honest paragraph there beats a news feed you stop updating. If it goes stale,
 delete it rather than leaving it — a Now section dated eight months ago is
 worse than none.
 
+## Icons and links
+
+The row under your name is inline SVG (email, GitHub, Google Scholar, ORCID,
+LinkedIn). No icon font, no external request. To change one, edit `LINKS` near
+the top of `build.py`; to add one, add its path to `ICON`.
+
 ## Design notes
 
 - Fonts are Newsreader (headings) and Inter (body), loaded from Google Fonts,
   with Georgia and the system sans as fallbacks. If you'd rather have no
   external requests at all, delete the `@import` at the top of
   `assets/style.css` — the fallbacks are good and the site still looks fine.
-- Dark mode follows the reader's system setting. There's no toggle, on purpose.
+- Four themes: System, Light, Sepia, Dark. The palette button sits at the
+  right of the nav; the choice is stored in `localStorage` and a small script
+  in `<head>` applies it before first paint, so a chosen theme never flashes
+  the default. Every colour is a variable at the top of `assets/style.css`, so
+  a fifth theme means one new `[data-theme="..."]` block.
 - Colours, spacing and the text measure are all variables at the top of
   `assets/style.css`. The accent is `--accent: #1e5f6b`.
 - The text column is capped at `38rem` (about 68 characters). Resist widening

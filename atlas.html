@@ -9,6 +9,13 @@
 <meta property="og:description" content="65,956 cells across a 1,122-gene panel, released with an interactive app.">
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="assets/style.css">
+<script>
+  /* Applied before first paint so a chosen theme never flashes the default. */
+  try {
+    var t = localStorage.getItem("theme");
+    if (t && t !== "system") document.documentElement.dataset.theme = t;
+  } catch (e) {}
+</script>
 </head>
 <body>
 
@@ -22,6 +29,15 @@
       <a href="writing.html">Writing</a>
       <a href="resources.html">Resources</a>
       <a href="cv.html">CV</a>
+      <div class="theme">
+        <button id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-label="Change colour theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0 0 20c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16a6 6 0 0 0 6-6c0-5-4.5-9-10-9zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg></button>
+        <menu id="themeMenu">
+          <li><button data-set="system" role="menuitemradio">System</button></li>
+          <li><button data-set="light"  role="menuitemradio">Light</button></li>
+          <li><button data-set="sepia"  role="menuitemradio">Sepia</button></li>
+          <li><button data-set="dark"   role="menuitemradio">Dark</button></li>
+        </menu>
+      </div>
     </nav>
   </div>
 </header>
@@ -117,5 +133,41 @@
   </div>
 </footer>
 
+<script>
+(function () {
+  var btn  = document.getElementById("themeBtn");
+  var menu = document.getElementById("themeMenu");
+  var root = document.documentElement;
+
+  function current() {
+    try { return localStorage.getItem("theme") || "system"; } catch (e) { return "system"; }
+  }
+  function apply(name) {
+    if (name === "system") delete root.dataset.theme;
+    else root.dataset.theme = name;
+    try { localStorage.setItem("theme", name); } catch (e) {}
+    menu.querySelectorAll("button").forEach(function (b) {
+      b.setAttribute("aria-checked", String(b.dataset.set === name));
+    });
+  }
+  function close() { menu.removeAttribute("open"); btn.setAttribute("aria-expanded", "false"); }
+
+  apply(current());
+
+  btn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    var open = menu.hasAttribute("open");
+    if (open) { close(); } else { menu.setAttribute("open", ""); btn.setAttribute("aria-expanded", "true"); }
+  });
+  menu.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-set]");
+    if (!b) return;
+    apply(b.dataset.set);
+    close();
+  });
+  document.addEventListener("click", close);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+})();
+</script>
 </body>
 </html>

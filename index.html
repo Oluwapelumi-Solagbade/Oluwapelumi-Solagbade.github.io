@@ -9,6 +9,13 @@
 <meta property="og:description" content="Medical student and research fellow at Forschungszentrum Jülich, working on whether computational claims about the brain and about patients hold up when you check them.">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="assets/style.css">
+<script>
+  /* Applied before first paint so a chosen theme never flashes the default. */
+  try {
+    var t = localStorage.getItem("theme");
+    if (t && t !== "system") document.documentElement.dataset.theme = t;
+  } catch (e) {}
+</script>
 </head>
 <body>
 
@@ -22,6 +29,15 @@
       <a href="writing.html">Writing</a>
       <a href="resources.html">Resources</a>
       <a href="cv.html">CV</a>
+      <div class="theme">
+        <button id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-label="Change colour theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0 0 20c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16a6 6 0 0 0 6-6c0-5-4.5-9-10-9zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg></button>
+        <menu id="themeMenu">
+          <li><button data-set="system" role="menuitemradio">System</button></li>
+          <li><button data-set="light"  role="menuitemradio">Light</button></li>
+          <li><button data-set="sepia"  role="menuitemradio">Sepia</button></li>
+          <li><button data-set="dark"   role="menuitemradio">Dark</button></li>
+        </menu>
+      </div>
     </nav>
   </div>
 </header>
@@ -29,54 +45,69 @@
 <main>
 <div class="wrap">
 
-  <div class="hero">
+  <div class="idcard">
+    <img class="portrait" src="assets/portrait.jpg" alt="Oluwapelumi Solagbade">
     <div>
       <h1>Oluwapelumi Solagbade</h1>
-      <p class="lede">I'm a medical student at Obafemi Awolowo University and a
-      visiting research fellow at Forschungszentrum J&uuml;lich. I work on
-      whether what we think we know about the brain holds for the people it was
-      never measured on.</p>
-
-      <p>I talk fast. Fast enough that people comment on it, and fast enough
-      that as a child I started wondering what sets the pace. The question never
-      went away. What governs the speed of thought, why some minds adapt where
-      others falter, and what has actually broken when attention or memory
-      starts to go.</p>
-
-      <p>Right now I work on brain-age models: systems that estimate how old a
-      brain looks and flag when it looks older than it should. They do well on
-      the cohorts they were built from, which are almost entirely European and
-      North American. My project asks what happens when you point one at a
-      Nigerian clinical cohort, and whether the standard corrections are enough
-      to make the comparison mean anything.</p>
-
-      <p>That is the thread through most of what I do. Nearly every model,
-      benchmark and reference curve in neuroscience was built somewhere else,
-      on other people's data, against other people's norms. Whether any of it
-      transfers is an empirical question that mostly has not been asked. I will
-      practise medicine in Nigeria, so for me it is not an abstract one.</p>
-
-      <p>Longer term I want to work across scales, because cognition is not
-      visible at any single one. Genomics tells you about risk. Imaging tells
-      you about structure. Neither tells you why one person's attention slipped
-      last Tuesday, and that gap is where the interesting problems live.</p>
-
-      <p>I have published seven papers and reports, one of them in
-      <em>The Lancet</em>. After medical school the plan is a PhD, then a
-      neurology residency, then a lab of my own: I want to think like an
-      engineer, investigate like a scientist and see patients like a doctor,
-      and I have not found a shorter route to all three. Eventually I would
-      like to build an institute that works the way the better AI labs do,
-      where compute, money and clinical access sit in the same building.</p>
-
-      <p>Discovery that reaches nobody is half the work. The part I keep coming
-      back to is whether a method still runs on the infrastructure a Nigerian
-      teaching hospital actually has.</p>
+      <p class="tagline">Using AI to decode the brain and make precision
+      medicine work for everyone, Africa included</p>
+      <div class="icons">
+        <a href="mailto:solagbadepelumi@gmail.com" title="Email" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-.904.732-1.636 1.636-1.636h.273l10.09 7.57 10.092-7.57h.273c.904 0 1.636.732 1.636 1.636z"/></svg></a>
+        <a href="https://github.com/Oluwapelumi-Solagbade" title="GitHub" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+        <a href="https://scholar.google.com/citations?user=TKXQM0oAAAAJ&hl=en" title="Google Scholar" aria-label="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg></a>
+        <a href="https://orcid.org/0009-0005-7748-356X" title="ORCID" aria-label="ORCID"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c2.359 0 3.588-1.444 3.588-3.722 0-2.016-1.091-3.722-3.588-3.722h-2.297z"/></svg></a>
+        <a href="https://www.linkedin.com/in/oluwapelumi-solagbade-46b29b289/" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+      </div>
     </div>
-
-    <img class="portrait" src="assets/portrait.jpg"
-         alt="Oluwapelumi Solagbade">
   </div>
+
+  <div class="measure">
+    <p>I have always spoken quickly. As a child that made me curious about what
+    sets the speed of thought, and the question turned into a research interest
+    in <strong>computational neurology</strong>: using computation to work out
+    how the brain does what it does, and what has gone wrong in
+    <strong>neurological disease</strong>. My aim is to use AI to decode how the
+    brain computes, and to make the results hold for populations neuroscience
+    has barely measured.</p>
+
+    <p>I am a medical student at Obafemi Awolowo University and a visiting
+    research fellow at the Institute of Neuroscience and Medicine (INM-7),
+    <a href="https://www.fz-juelich.de/en">Forschungszentrum J&uuml;lich</a>,
+    where I work with Simon Eickhoff and Kaustubh Patil on
+    <a href="harmonisation.html">brain-age prediction</a> across ADNI, OASIS-3,
+    PREVENT-AD, HABS-HD and a Nigerian clinical cohort. I have published
+    <a href="publications.html">seven papers and reports</a>, including work in
+    <em>The Lancet</em> and at
+    <a href="https://neurips.cc/virtual/2026/180624">NeurIPS</a>. I plan to do a
+    PhD in computer science, because the problems I care about are computational
+    ones and I want to be trained to think like a scientist about them.</p>
+
+    <p>When I am not coding, reading or brainstorming with co-founders, I cycle
+    and watch football. I write, and I read and watch more science fiction than
+    is probably reasonable. I co-founded
+    <a href="https://neuroaspire.vercel.app/">NeuroAspire</a> in 2024, which has
+    run neuroscience workshops and mentoring for more than 200 students across
+    Nigeria.</p>
+  </div>
+
+  <hr>
+
+  <section>
+    <div class="cols">
+      <div class="side">Education</div>
+      <div class="measure">
+        <div class="edu">
+          <img src="assets/figures/oau.png" alt="Obafemi Awolowo University crest">
+          <div>
+            <div class="where">Obafemi Awolowo University</div>
+            <div class="what">MBChB, College of Health Sciences. Currently on an
+            approved research year.</div>
+            <div class="when">Ile-Ife, Nigeria &middot; 2024&ndash;2029</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <hr>
 
@@ -107,32 +138,42 @@
     <div class="cols">
       <div class="side">Research</div>
       <div class="measure">
+        <p>I want to connect what can be measured in a brain to what a clinician
+        can act on. Three areas, which keep turning out to be the same problem
+        from different angles.</p>
 
-        <h3 style="margin-top:0">Whether findings transfer</h3>
-        <p>Normative models, benchmarks and reference curves in neuroscience are
-        built on cohorts that are overwhelmingly European and North American.
-        I work on what happens when you apply them elsewhere: brain-age across
-        five cohorts including a Nigerian clinical one, and EEG brain-age in
-        Nigerian adults recorded on low-cost hardware.</p>
-        <p class="small"><a href="harmonisation.html">Brain-age across 116 scanners</a>
-        &middot; <a href="publications.html">EEG brain-age in African populations</a></p>
+        <div class="areas">
 
-        <h3>Knowing when a system should not act</h3>
-        <p>An agent that carries out every instruction it is given is dangerous
-        in a clinic. I build evaluations for the decision underneath the task
-        &mdash; act, ask, decline or escalate &mdash; and for whether the norms
-        that decision rests on are the same in every health system.</p>
-        <p class="small"><a href="ambit.html">AMBIT</a>
-        &middot; <a href="writing-abstain.html">Models can refuse, but they can't decline</a></p>
+          <div class="area">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 2A3.5 3.5 0 0 0 6 5.5v.2A3.5 3.5 0 0 0 4 9c0 1 .4 1.9 1 2.5A3.5 3.5 0 0 0 4 14c0 1.3.7 2.4 1.7 3A3.5 3.5 0 0 0 9 22a3 3 0 0 0 2-.8V2.8A3 3 0 0 0 9.5 2zm5 0A3 3 0 0 0 13 2.8v18.4a3 3 0 0 0 2 .8 3.5 3.5 0 0 0 3.3-5A3.5 3.5 0 0 0 20 14c0-1-.4-1.9-1-2.5A3.5 3.5 0 0 0 20 9a3.5 3.5 0 0 0-2-3.3v-.2A3.5 3.5 0 0 0 14.5 2z"/></svg>
+            <h3>Understanding neurological disease</h3>
+            <p>Computational neurology: modelling and machine learning over
+            imaging, EEG and spatial transcriptomics to find what actually
+            changes in neurodegeneration, from molecules to whole networks.</p>
+            <a class="go" href="atlas.html">Related work</a>
+          </div>
 
-        <h3>Making results checkable</h3>
-        <p>Most of the work in a computational result is in whether someone else
-        can get it back. I release pipelines and data rather than figures, track
-        provenance through DataLad and containers, and write up replications
-        that didn't reproduce.</p>
-        <p class="small"><a href="atlas.html">Glial niche atlas</a>
-        &middot; <a href="writing-replication.html">A replication that didn't reproduce</a></p>
+          <div class="area">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.9a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4.1c.8 1.1 1.4 2.4 1.8 3.9h-3.6c.4-1.5 1-2.8 1.8-3.9zM4.3 14a8 8 0 0 1 0-4h3.3a16.6 16.6 0 0 0 0 4H4.3zm.8 2H8c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16zM8 8H5.1a8 8 0 0 1 4.3-3.6A15.7 15.7 0 0 0 8 8zm4 11.9c-.8-1.1-1.4-2.4-1.8-3.9h3.6c-.4 1.5-1 2.8-1.8 3.9zM14.2 14H9.8a14.9 14.9 0 0 1 0-4h4.4a14.9 14.9 0 0 1 0 4zm.4 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 0 1-4.3 3.6zm1.8-5.6a16.6 16.6 0 0 0 0-4h3.3a8 8 0 0 1 0 4h-3.3z"/></svg>
+            <h3>Precision medicine that transfers</h3>
+            <p>Normative models and reference curves are built on cohorts that
+            are overwhelmingly European and North American. Whether they hold
+            anywhere else is an empirical question that mostly has not been
+            asked, and it is the one I spend most of my time on.</p>
+            <a class="go" href="harmonisation.html">Related work</a>
+          </div>
 
+          <div class="area">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2v6.2L3.4 18A2 2 0 0 0 5.1 21h13.8a2 2 0 0 0 1.7-3L15 8.2V2H9zm2 2h2v4.8l.3.5 2 3.4H8.7l2-3.4.3-.5V4z"/></svg>
+            <h3>Evaluating AI where it will be used</h3>
+            <p>A model that performs well on a benchmark has shown you something
+            about the benchmark. I build evaluations for the decisions a
+            clinical system would actually face, and release the pipelines so
+            someone can check the result rather than take it.</p>
+            <a class="go" href="ambit.html">Related work</a>
+          </div>
+
+        </div>
       </div>
     </div>
   </section>
@@ -223,7 +264,8 @@
           <li><strong>Next</strong> &mdash; joining James Cole's lab at
           University College London in June 2027, then back to medical school in
           November.</li>
-          <li><strong>Also</strong> &mdash; co-founded NeuroAspire in 2024,
+          <li><strong>Also</strong> &mdash; co-founded
+          <a href="https://neuroaspire.vercel.app/">NeuroAspire</a> in 2024,
           which has run neuroscience workshops and mentoring for over 200
           students across Nigeria.</li>
         </ul>
@@ -323,15 +365,15 @@
       <div class="measure">
         <p>I'd like to hear from people working on evaluation of clinical and
         agentic systems, on multi-site neuroimaging harmonisation, and on why
-        methods developed in one health system don't transfer to another. I'm
-        also looking for PhD supervisors working at that intersection.</p>
-        <p class="small">
-          <a href="mailto:solagbadepelumi@gmail.com">solagbadepelumi@gmail.com</a><br>
-          <a href="https://github.com/Oluwapelumi-Solagbade">GitHub</a> &middot;
-          <a href="https://orcid.org/0009-0005-7748-356X">ORCID</a> &middot;
-          <a href="https://scholar.google.com/citations?user=TKXQM0oAAAAJ&amp;hl=en">Google Scholar</a> &middot;
-          <a href="https://www.linkedin.com/in/oluwapelumi-solagbade-46b29b289/">LinkedIn</a>
-        </p>
+        methods developed in one health system don't transfer to another.</p>
+        <p class="small"><a href="mailto:solagbadepelumi@gmail.com">solagbadepelumi@gmail.com</a></p>
+        <div class="icons">
+        <a href="mailto:solagbadepelumi@gmail.com" title="Email" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-.904.732-1.636 1.636-1.636h.273l10.09 7.57 10.092-7.57h.273c.904 0 1.636.732 1.636 1.636z"/></svg></a>
+        <a href="https://github.com/Oluwapelumi-Solagbade" title="GitHub" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+        <a href="https://scholar.google.com/citations?user=TKXQM0oAAAAJ&hl=en" title="Google Scholar" aria-label="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg></a>
+        <a href="https://orcid.org/0009-0005-7748-356X" title="ORCID" aria-label="ORCID"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c2.359 0 3.588-1.444 3.588-3.722 0-2.016-1.091-3.722-3.588-3.722h-2.297z"/></svg></a>
+        <a href="https://www.linkedin.com/in/oluwapelumi-solagbade-46b29b289/" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+      </div>
       </div>
     </div>
   </section>
@@ -352,5 +394,41 @@
   </div>
 </footer>
 
+<script>
+(function () {
+  var btn  = document.getElementById("themeBtn");
+  var menu = document.getElementById("themeMenu");
+  var root = document.documentElement;
+
+  function current() {
+    try { return localStorage.getItem("theme") || "system"; } catch (e) { return "system"; }
+  }
+  function apply(name) {
+    if (name === "system") delete root.dataset.theme;
+    else root.dataset.theme = name;
+    try { localStorage.setItem("theme", name); } catch (e) {}
+    menu.querySelectorAll("button").forEach(function (b) {
+      b.setAttribute("aria-checked", String(b.dataset.set === name));
+    });
+  }
+  function close() { menu.removeAttribute("open"); btn.setAttribute("aria-expanded", "false"); }
+
+  apply(current());
+
+  btn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    var open = menu.hasAttribute("open");
+    if (open) { close(); } else { menu.setAttribute("open", ""); btn.setAttribute("aria-expanded", "true"); }
+  });
+  menu.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-set]");
+    if (!b) return;
+    apply(b.dataset.set);
+    close();
+  });
+  document.addEventListener("click", close);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+})();
+</script>
 </body>
 </html>

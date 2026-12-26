@@ -5,23 +5,48 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap');
 
-:root {
-  --bg:        #faf9f6;
+/* --------------------------------------------------------------- themes
+   Four palettes. "system" follows the reader's OS setting and is the
+   default; the others are explicit choices stored in localStorage.
+   Every colour the site uses is a variable here, so adding a fifth theme
+   means adding one block, not hunting through the stylesheet. */
+
+:root,
+[data-theme="light"] {
+  --bg:        #fcfcfa;
   --surface:   #ffffff;
-  --ink:       #1b1a17;
-  --ink-soft:  #55514a;
-  --ink-faint: #8a847a;
-  --line:      #e3dfd6;
+  --ink:       #15161a;
+  --ink-soft:  #4c525c;
+  --ink-faint: #868d99;
+  --line:      #e2e4e8;
   --accent:    #1e5f6b;
   --accent-sw: #e8f0f1;
-  --measure:   38rem;        /* ~68 characters, the readable line length */
-  --page:      62rem;
-  --serif: "Newsreader", Georgia, "Iowan Old Style", serif;
-  --sans:  "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+[data-theme="sepia"] {
+  --bg:        #f4ece0;
+  --surface:   #fbf6ee;
+  --ink:       #2a2119;
+  --ink-soft:  #5f5345;
+  --ink-faint: #93806a;
+  --line:      #e0d4c2;
+  --accent:    #8a4b2a;
+  --accent-sw: #efe0d2;
+}
+
+[data-theme="dark"] {
+  --bg:        #15140f;
+  --surface:   #1d1c17;
+  --ink:       #ece9e1;
+  --ink-soft:  #b3ada1;
+  --ink-faint: #817b70;
+  --line:      #332f28;
+  --accent:    #6fc0ce;
+  --accent-sw: #17313a;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme]) {
     --bg:        #15140f;
     --surface:   #1d1c17;
     --ink:       #ece9e1;
@@ -32,6 +57,16 @@
     --accent-sw: #17313a;
   }
 }
+
+:root {
+  --measure:   38rem;
+  --page:      62rem;
+  --serif: "Newsreader", Georgia, "Iowan Old Style", serif;
+  --sans:  "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+html { color-scheme: light dark; }
+body, .card, header.top { transition: background-color .18s ease, color .18s ease; }
 
 * { box-sizing: border-box; }
 
@@ -237,3 +272,126 @@ footer.bottom .right { margin-left: auto; }
 .repo .name { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
               font-size: 0.88rem; }
 .repo p { margin: 0.2rem 0 0; font-size: 0.92rem; color: var(--ink-soft); }
+
+/* ----------------------------------------------------------- tagline */
+/* One line under the name. The sentence you can say every time. */
+.tagline {
+  font-family: var(--serif); font-size: 1.3rem; line-height: 1.4;
+  color: var(--accent); margin: -0.3rem 0 1.6rem; font-weight: 400;
+}
+
+
+/* ------------------------------------------------------------- icons */
+
+.icons { display: flex; gap: 0.95rem; align-items: center; margin-top: 0.9rem; }
+.icons a {
+  display: inline-flex; color: var(--ink-faint); border-bottom: none;
+  transition: color .15s, transform .15s;
+}
+.icons a:hover { color: var(--accent); transform: translateY(-1px); }
+.icons svg { width: 19px; height: 19px; fill: currentColor; display: block; }
+
+/* ------------------------------------------------------ theme switch */
+
+.theme { position: relative; margin-left: 1.1rem; }
+.theme > button {
+  background: none; border: 0; padding: 4px; cursor: pointer; line-height: 0;
+  color: var(--ink-faint); border-radius: 4px;
+}
+.theme > button:hover { color: var(--ink); background: var(--accent-sw); }
+.theme svg { width: 17px; height: 17px; fill: currentColor; }
+.theme menu {
+  position: absolute; right: 0; top: calc(100% + 8px); margin: 0; padding: 4px;
+  list-style: none; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 7px; box-shadow: 0 6px 22px rgba(0,0,0,.09);
+  display: none; min-width: 7.6rem; z-index: 20;
+}
+.theme menu[open] { display: block; }
+.theme menu button {
+  display: flex; width: 100%; align-items: center; gap: 0.5rem;
+  background: none; border: 0; cursor: pointer; text-align: left;
+  font: inherit; font-size: 0.84rem; color: var(--ink-soft);
+  padding: 0.38rem 0.5rem; border-radius: 4px;
+}
+.theme menu button:hover { background: var(--accent-sw); color: var(--ink); }
+.theme menu button[aria-checked="true"] { color: var(--accent); font-weight: 600; }
+.theme menu button::before {
+  content: ""; width: 11px; height: 11px; border-radius: 50%;
+  border: 1px solid var(--line); flex: none;
+}
+.theme menu button[data-set="light"]::before  { background: #fcfcfa; }
+.theme menu button[data-set="sepia"]::before  { background: #f4ece0; }
+.theme menu button[data-set="dark"]::before   { background: #15140f; }
+.theme menu button[data-set="system"]::before {
+  background: linear-gradient(135deg, #fcfcfa 0 50%, #15140f 50% 100%);
+}
+
+/* round portrait, sitting beside the name */
+
+.idcard { display: flex; gap: 1.6rem; align-items: center; margin-bottom: 1.9rem; }
+.idcard .portrait {
+  width: 8.2rem; height: 8.2rem; border-radius: 50%; flex: none;
+  object-fit: cover; border: 1px solid var(--line);
+}
+.idcard h1 { margin: 0 0 0.25rem; font-size: clamp(1.9rem, 4.4vw, 2.6rem); }
+@media (max-width: 560px) {
+  .idcard { flex-direction: column; align-items: flex-start; gap: 1.1rem; }
+  .idcard .portrait { width: 6.4rem; height: 6.4rem; }
+}
+
+/* Keep the tagline to a readable line rather than letting it run the full
+   page width beside the portrait. */
+.idcard > div { max-width: 34rem; }
+.idcard .tagline { font-size: 1.22rem; margin: 0 0 0.2rem; }
+
+/* ------------------------------------------------- alignment fixes */
+
+/* The header is sticky, so anchored jumps and scroll positions need room
+   or the heading lands underneath it. */
+html { scroll-padding-top: 5.5rem; }
+
+/* Portrait aligns with the top of the name, not the middle of the block. */
+.idcard { align-items: flex-start; }
+.idcard h1 { line-height: 1.1; }
+
+/* ---------------------------------------------------- research cards */
+/* Tints are mixed from each card's hue into the current theme's surface,
+   so the same markup works in light, sepia and dark without overrides. */
+
+.areas { display: grid; gap: 1rem; margin-top: 0.3rem; }
+.area {
+  position: relative; border-radius: 10px; padding: 1.25rem 3.4rem 1.25rem 1.35rem;
+  border: 1px solid color-mix(in srgb, var(--c) 32%, var(--line));
+  background: color-mix(in srgb, var(--c) 7%, var(--surface));
+}
+.area h3 { margin: 0 0 0.4rem; font-size: 1.1rem; font-weight: 600; }
+.area p { margin: 0 0 0.7rem; color: var(--ink-soft); font-size: 0.96rem; }
+.area .go { font-size: 0.87rem; color: var(--c); border-bottom: none; font-weight: 500; }
+.area .go:hover { border-bottom: 1px solid var(--c); }
+.area .go::after { content: " \2192"; }
+.area > svg {
+  position: absolute; top: 1.3rem; right: 1.25rem;
+  width: 22px; height: 22px; fill: var(--c); opacity: 0.85;
+}
+.area:nth-child(1) { --c: #6a4ce2; }
+.area:nth-child(2) { --c: #1e7f8f; }
+.area:nth-child(3) { --c: #2f8f5b; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .area:nth-child(1) { --c: #a18cf0; }
+  :root:not([data-theme]) .area:nth-child(2) { --c: #5fc4d6; }
+  :root:not([data-theme]) .area:nth-child(3) { --c: #63c48e; }
+}
+[data-theme="dark"] .area:nth-child(1) { --c: #a18cf0; }
+[data-theme="dark"] .area:nth-child(2) { --c: #5fc4d6; }
+[data-theme="dark"] .area:nth-child(3) { --c: #63c48e; }
+
+/* ------------------------------------------------------- education */
+
+.edu { display: flex; gap: 1.1rem; align-items: flex-start; }
+.edu img {
+  width: 3.4rem; height: 3.4rem; object-fit: contain; flex: none;
+  background: #fff; border: 1px solid var(--line); border-radius: 7px; padding: 5px;
+}
+.edu .where { font-weight: 600; }
+.edu .what { color: var(--ink-soft); font-size: 0.95rem; }
+.edu .when { color: var(--ink-faint); font-size: 0.85rem; margin-top: 0.15rem; }
