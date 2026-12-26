@@ -492,7 +492,7 @@ HOME = """
         <p>I'd like to hear from people working on evaluation of clinical and
         agentic systems, on multi-site neuroimaging harmonisation, and on why
         methods developed in one health system don't transfer to another.</p>
-        <p class="small"><a href="mailto:solagbadepelumi@gmail.com">solagbadepelumi@gmail.com</a></p>
+        <p class="small"><a href="mailto:solagbadepelumi@gmail.com"></a></p>
         __ICONROW__
       </div>
     </div>
