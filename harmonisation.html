@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brain-age prediction across 116 scanners — Oluwapelumi Solagbade</title>
+<meta name="description" content="Conversion and provenance pipelines over 873 clinical scans from 104 sites and three vendors.">
+<meta property="og:title" content="Brain-age prediction across 116 scanners — Oluwapelumi Solagbade">
+<meta property="og:description" content="Conversion and provenance pipelines over 873 clinical scans from 104 sites and three vendors.">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand plain" href="index.html">Oluwapelumi&nbsp;Solagbade</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="ambit.html" aria-current="page">Work</a>
+      <a href="publications.html">Publications</a>
+      <a href="writing.html">Writing</a>
+      <a href="resources.html">Resources</a>
+      <a href="cv.html">CV</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <a class="back plain" href="index.html">&larr; Home</a>
+
+  <div class="measure">
+    <p class="eyebrow">Neuroimaging &middot; INM-7, Forschungszentrum J&uuml;lich &middot; 2026&ndash;2027</p>
+    <h1>Brain-age prediction across 116 scanners</h1>
+    <p class="lede">Benchmarking ComBat against distribution matching for the
+    generalisability of brain-age prediction across ADNI, OASIS-3, PREVENT-AD,
+    HABS-HD and a Nigerian clinical cohort.</p>
+  </div>
+
+  <div class="measure">
+    <h2>The problem</h2>
+    <p>Brain-age models are trained on large, clean research cohorts and then
+    applied to clinical scans acquired on different machines under different
+    protocols. Scanner and site effects are large enough to swamp the biological
+    signal. The standard correction, ComBat, assumes the sites are exchangeable
+    draws from a common distribution. Clinical sites aren't, and the cohorts
+    that get left out of training least of all.</p>
+
+    <p>So the question is narrower than &ldquo;does harmonisation work&rdquo;.
+    It's whether a method that works across research cohorts still works when
+    one of the cohorts was never in the design.</p>
+
+    <h2>What I built</h2>
+    <p>BIDS conversion and provenance pipelines for two clinical MRI datasets,
+    316 and 557 scans. One spans <strong>116 scanners across 104 sites</strong>,
+    three vendors, and field strengths from 1.0T to 3T. Both pass BIDS Validator
+    3.0.2 with zero errors.</p>
+
+    <p>Processing is fully provenance-tracked with DataLad and Singularity
+    containers built from definition files, so every derivative can be rebuilt
+    from source. That isn't decoration: with this many acquisition variants, a
+    result you can't trace is a result you can't defend.</p>
+
+    <h2>What the audit found</h2>
+    <p>Before any processing ran, the data audit caught duplicated scans by
+    checksum, demographic records that conflicted with each other, and
+    acquisition types mislabelled between the JSON sidecar and the image
+    metadata.</p>
+
+    <div class="finding">The unglamorous finding is that the audit mattered more
+    than the model. Every one of those errors would have propagated silently
+    into a brain-age estimate and come out looking like biology.</div>
+
+    <h2>Thick slices</h2>
+    <p>Clinical acquisitions are often 2D with thick slices, which most
+    brain-age pipelines simply reject. I'm evaluating whether deep-learning
+    super-resolution (ECLARE) recovers enough structure to support valid
+    downstream inference &mdash; by simulating 2D acquisitions from 3D volumes,
+    so there's a ground truth to check against rather than a plausible-looking
+    image.</p>
+
+    <p class="small faint">With Prof. Dr. Simon Eickhoff, Dr Kaustubh Patil and
+    Dr Nicol&aacute;s Nieto. Nigerian cohort in collaboration with the Medical
+    Artificial Intelligence Laboratory, Lagos.</p>
+  </div>
+
+  <hr>
+  <p class="small faint">Other work:
+    <a href="ambit.html">AMBIT</a> &middot;
+    <a href="atlas.html">glial niche atlas</a></p>
+
+</div>
+</main>
+
+<footer class="bottom">
+  <div class="wrap">
+    <span>&copy; 2027 Oluwapelumi Solagbade</span>
+    <span>Last updated 26 December 2026</span>
+    <span class="right">
+      <a href="https://github.com/Oluwapelumi-Solagbade">GitHub</a> &middot;
+      <a href="https://orcid.org/0009-0005-7748-356X">ORCID</a> &middot;
+      <a href="https://www.linkedin.com/in/oluwapelumi-solagbade-46b29b289/">LinkedIn</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

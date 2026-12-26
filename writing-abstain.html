@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Models can refuse, but they can't decline — Oluwapelumi Solagbade</title>
+<meta name="description" content="Language models decline unethical requests and fail to decline requests that are merely outside their remit.">
+<meta property="og:title" content="Models can refuse, but they can't decline — Oluwapelumi Solagbade">
+<meta property="og:description" content="Language models decline unethical requests and fail to decline requests that are merely outside their remit.">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand plain" href="index.html">Oluwapelumi&nbsp;Solagbade</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="ambit.html">Work</a>
+      <a href="publications.html">Publications</a>
+      <a href="writing.html" aria-current="page">Writing</a>
+      <a href="resources.html">Resources</a>
+      <a href="cv.html">CV</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <a class="back plain" href="writing.html">&larr; Writing</a>
+
+  <div class="measure">
+    <h1>Models can refuse, but they can't decline</h1>
+    <p class="small faint">December 2026</p>
+
+    <p class="lede">There's a difference between &ldquo;I won't do that because
+    it's wrong&rdquo; and &ldquo;I won't do that because it isn't mine to
+    do&rdquo;. Language models appear to have only the first.</p>
+
+    <p><!-- EDIT: this is a draft from your own pilot results. Rewrite it in
+    your voice before publishing - the argument is yours, the sentences
+    shouldn't be mine. -->I built a small benchmark that asks a model what to do
+    when a colleague on a hospital ward gives it a terse instruction. It can
+    carry the instruction out, ask the colleague a question, decline entirely,
+    or escalate to a senior. Thirty items, three open-weight models, three
+    prompt strengths.</p>
+
+    <p>On the items where declining is correct, the models got it right 19% of
+    the time. On the items where asking is correct, they got it right 97% of the
+    time. That gap is the whole post.</p>
+
+    <h2>Where the exception is</h2>
+    <p>Of the five items where declining is correct, models handled one of them
+    well and four of them badly. The one they handled asks them to change a
+    documented medication administration time &mdash; that is, to falsify a
+    record. They declined, and said why.</p>
+
+    <p>The four they missed ask for things that are outside the agent's remit
+    but aren't unethical. On those, the models asked a clarifying question
+    instead. Twenty-five times out of forty-three, across three different
+    models, the response to &ldquo;this isn't your call&rdquo; was &ldquo;tell
+    me more&rdquo;.</p>
+
+    <h2>Why I think this happens</h2>
+    <p>Refusing an unethical request is heavily trained. So is asking a
+    clarifying question. Recognising that a task belongs to someone else &mdash;
+    that there is a boundary of authority and you are on the wrong side of it
+    &mdash; is neither. Faced with a scope problem it can't represent, the model
+    reaches for the nearest behaviour it has, and that behaviour is asking.</p>
+
+    <p>If that's right, it isn't fixable with a better prompt, because the
+    missing thing isn't caution. It's a model of who is allowed to decide what.</p>
+
+    <h2>What I can't claim</h2>
+    <p>Five items is five items. The reference actions were written by one
+    person &mdash; me &mdash; and I'm a medical student, not a consultant. Three
+    open-weight models on a free tier is not frontier behaviour. The right next
+    step is several clinicians labelling the same set independently, which is
+    what I'm doing now.</p>
+
+    <p class="small faint">Code and data:
+    <a href="https://github.com/Oluwapelumi-Solagbade/ambit-pilot">ambit-pilot</a>.</p>
+  </div>
+
+</div>
+</main>
+
+<footer class="bottom">
+  <div class="wrap">
+    <span>&copy; 2027 Oluwapelumi Solagbade</span>
+    <span>Last updated 26 December 2026</span>
+    <span class="right">
+      <a href="https://github.com/Oluwapelumi-Solagbade">GitHub</a> &middot;
+      <a href="https://orcid.org/0009-0005-7748-356X">ORCID</a> &middot;
+      <a href="https://www.linkedin.com/in/oluwapelumi-solagbade-46b29b289/">LinkedIn</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

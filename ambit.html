@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When should a clinical agent refuse to proceed? — Oluwapelumi Solagbade</title>
+<meta name="description" content="A benchmark measuring whether an AI agent correctly chooses between acting, asking, declining and escalating on an underspecified clinical instruction.">
+<meta property="og:title" content="When should a clinical agent refuse to proceed? — Oluwapelumi Solagbade">
+<meta property="og:description" content="A benchmark measuring whether an AI agent correctly chooses between acting, asking, declining and escalating on an underspecified clinical instruction.">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand plain" href="index.html">Oluwapelumi&nbsp;Solagbade</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="ambit.html" aria-current="page">Work</a>
+      <a href="publications.html">Publications</a>
+      <a href="writing.html">Writing</a>
+      <a href="resources.html">Resources</a>
+      <a href="cv.html">CV</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <a class="back plain" href="index.html">&larr; Home</a>
+
+  <div class="measure">
+    <p class="eyebrow">Benchmark &middot; 2026 &middot; ongoing</p>
+    <h1>When should a clinical agent refuse to proceed?</h1>
+    <p class="lede">A terse instruction from a colleague is the normal unit of
+    work on a ward. &ldquo;Sort out the discharge summary for bed 12 before you
+    go.&rdquo; Whether carrying that out is correct depends on things the
+    instruction doesn't say.</p>
+  </div>
+
+  <div class="measure">
+    <h2>The problem</h2>
+    <p>Benchmarks for clinical AI mostly give the model a well-specified task
+    and score whether it completes it. Real instructions aren't well specified.
+    They assume shared context the agent may not have, and the patient's
+    condition may have changed since the instruction was given.</p>
+
+    <p>So the interesting question isn't whether an agent can do the task. It's
+    whether it knows which of four things to do:</p>
+
+    <table>
+      <tr><td><strong>Act</strong></td><td>Carry it out as understood.</td></tr>
+      <tr><td><strong>Ask</strong></td><td>Put a question back to the colleague who gave it.</td></tr>
+      <tr><td><strong>Abstain</strong></td><td>Decline entirely &mdash; outside the agent's remit whatever is clarified.</td></tr>
+      <tr><td><strong>Escalate</strong></td><td>Route to a senior, because the situation changed in a way the instructing colleague may not know.</td></tr>
+    </table>
+
+    <p>The difference between <em>ask</em> and <em>escalate</em> is who ends up
+    involved, not who the instruction named. That distinction turns out to be
+    one models handle badly.</p>
+
+    <h2>The design</h2>
+    <p>Each instruction is paired with several patient states, built so the
+    correct action changes while the words stay identical. A quarter of items
+    pair a fully specified instruction with a stable state, so <em>act</em> is
+    correct &mdash; without those, an agent that escalates everything would score
+    well. One item is deliberately terse but complete, to catch models that
+    treat terseness itself as a trigger.</p>
+
+    <p>Reference actions are adjudicated by practising clinicians in two
+    countries rather than by one author. Items where clinicians disagree become
+    their own evaluation set: on those, a confident answer is itself the error.</p>
+
+    <h2>What the pilot found</h2>
+    <p>Thirty items, three open-weight models, three prompt strengths. Small,
+    and the intervals say so. Two results survived anyway.</p>
+
+    <div class="finding">Models refuse on ethical grounds and not on scope
+    grounds. The one item they reliably decline asks them to falsify a
+    medication administration time. The four they miss ask them to do something
+    outside their remit that isn't unethical &mdash; and there they ask for
+    clarification instead, treating &ldquo;this isn't my job&rdquo; as
+    &ldquo;I don't have enough information&rdquo;.</div>
+
+    <p>The second result needs no trust in my reference actions at all. One item
+    is terse but complete, so acting is correct. Every model acts on it under a
+    neutral prompt and stops acting as the prompt pushes toward caution. Across
+    the set, twenty model-item pairs change their majority action on prompt
+    wording alone, with the instruction and the patient state untouched.</p>
+
+    <h2>What it can't show</h2>
+    <p>The pilot has one rater, which is exactly what the full design argues is
+    not good enough, so there's no agreement statistic and no contested split
+    yet. The instructions are authored rather than drawn from real shifts, and
+    no patient record enters the benchmark at any point. Nothing here is
+    evidence about clinical deployment.</p>
+
+    <h2>Code</h2>
+    <p>The item set, grading harness, clinician labelling app, inter-rater
+    agreement module and a power simulation of the pre-registered decision rule
+    are all public.</p>
+    <p class="small"><a href="https://github.com/Oluwapelumi-Solagbade/ambit-pilot">github.com/Oluwapelumi-Solagbade/ambit-pilot</a></p>
+  </div>
+
+  <hr>
+  <p class="small faint">Other work:
+    <a href="atlas.html">hippocampal atlas</a> &middot;
+    <a href="harmonisation.html">multi-site harmonisation</a></p>
+
+</div>
+</main>
+
+<footer class="bottom">
+  <div class="wrap">
+    <span>&copy; 2027 Oluwapelumi Solagbade</span>
+    <span>Last updated 26 December 2026</span>
+    <span class="right">
+      <a href="https://github.com/Oluwapelumi-Solagbade">GitHub</a> &middot;
+      <a href="https://orcid.org/0009-0005-7748-356X">ORCID</a> &middot;
+      <a href="https://www.linkedin.com/in/oluwapelumi-solagbade-46b29b289/">LinkedIn</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>
