@@ -70,6 +70,32 @@
     </div>
   </section>
 
+  <hr>
+
+  <section>
+    <div class="cols">
+      <div class="side">Blog</div>
+      <div class="measure">
+        <p>Shorter pieces, written as I go, live on
+        <a href="https://medium.com/@vulcanspark">Medium</a>. Research critiques, notes on papers I
+        am reading, and the occasional essay that has nothing to do with the
+        brain.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="cols">
+      <div class="side">Essays</div>
+      <div class="measure">
+        <p>Earlier writing, mostly from medical school: pieces on antimicrobial
+        resistance in Nigeria, eco-literacy and climate, and a long explainer on
+        headache. They are in a
+        <a href="https://drive.google.com/drive/folders/1MBAyUq2UNtlCbwbUkQKobKbShOWceQT4">Google Drive folder</a>.</p>
+      </div>
+    </div>
+  </section>
+
 </div>
 </main>
 
@@ -121,6 +147,25 @@
   document.addEventListener("click", close);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
 })();
+</script>
+<script>
+  /* The address is never written out in the HTML. Harvesters scrape source
+     and mostly do not run scripts, so splitting it here removes it from the
+     easy supply. Anyone with JavaScript gets a normal clickable link; anyone
+     without still sees a readable address they can retype. */
+  (function () {
+    var parts = ["solagbadepelumi", "gmail.com"];
+    var addr = parts[0] + String.fromCharCode(64) + parts[1];
+    document.querySelectorAll(".email").forEach(function (el) {
+      var a = document.createElement("a");
+      a.href = "mailto:" + (el.dataset.u || parts[0]) + String.fromCharCode(64) + (el.dataset.d || parts[1]);
+      a.textContent = (el.dataset.u || parts[0]) + String.fromCharCode(64) + (el.dataset.d || parts[1]);
+      el.replaceWith(a);
+    });
+    document.querySelectorAll("a.mail-link").forEach(function (a) {
+      a.href = "mailto:" + addr;
+    });
+  })();
 </script>
 </body>
 </html>

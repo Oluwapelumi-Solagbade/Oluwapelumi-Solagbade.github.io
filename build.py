@@ -51,7 +51,7 @@ ICON = {
 }
 
 LINKS = [
-    ("mailto:solagbadepelumi@gmail.com", "Email", "mail"),
+    ("#", "Email", "mail"),
     ("https://github.com/Oluwapelumi-Solagbade", "GitHub", "github"),
     ("https://scholar.google.com/citations?user=TKXQM0oAAAAJ&hl=en", "Google Scholar", "scholar"),
     ("https://orcid.org/0009-0005-7748-356X", "ORCID", "orcid"),
@@ -61,7 +61,9 @@ LINKS = [
 def icon_row(cls="icons"):
     out = [f'<div class="{cls}">']
     for href, label, key in LINKS:
-        out.append(f'        <a href="{href}" title="{label}" aria-label="{label}">{ICON[key]}</a>')
+        # The mail link carries no address in the HTML; mailto.js builds it.
+        extra = ' class="mail-link"' if key == "mail" else ""
+        out.append(f'        <a href="{href}"{extra} title="{label}" aria-label="{label}">{ICON[key]}</a>')
     out.append("      </div>")
     return "\n".join(out)
 
@@ -159,6 +161,25 @@ __BODY__
   document.addEventListener("click", close);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
 })();
+</script>
+<script>
+  /* The address is never written out in the HTML. Harvesters scrape source
+     and mostly do not run scripts, so splitting it here removes it from the
+     easy supply. Anyone with JavaScript gets a normal clickable link; anyone
+     without still sees a readable address they can retype. */
+  (function () {
+    var parts = ["solagbadepelumi", "gmail.com"];
+    var addr = parts[0] + String.fromCharCode(64) + parts[1];
+    document.querySelectorAll(".email").forEach(function (el) {
+      var a = document.createElement("a");
+      a.href = "mailto:" + (el.dataset.u || parts[0]) + String.fromCharCode(64) + (el.dataset.d || parts[1]);
+      a.textContent = (el.dataset.u || parts[0]) + String.fromCharCode(64) + (el.dataset.d || parts[1]);
+      el.replaceWith(a);
+    });
+    document.querySelectorAll("a.mail-link").forEach(function (a) {
+      a.href = "mailto:" + addr;
+    });
+  })();
 </script>
 </body>
 </html>
@@ -407,8 +428,10 @@ HOME = """
 
   <section>
     <div class="cols">
-      <div class="side">Elsewhere</div>
+      <div class="side">Life</div>
       <div>
+        <p class="measure" style="margin-top:0">Some of the people, places and
+        moments I want to remember.</p>
         <div class="strip">
 
           <div class="shot"><figure>
@@ -492,7 +515,7 @@ HOME = """
         <p>I'd like to hear from people working on evaluation of clinical and
         agentic systems, on multi-site neuroimaging harmonisation, and on why
         methods developed in one health system don't transfer to another.</p>
-        <p class="small"><a href="mailto:solagbadepelumi@gmail.com"></a></p>
+        <p class="small"><span class="email" data-u="solagbadepelumi" data-d="gmail.com">solagbadepelumi [at] gmail [dot] com</span></p>
         __ICONROW__
       </div>
     </div>
@@ -752,6 +775,32 @@ WRITING = """
       <div class="meta"><span>December 2026</span></div>
     </div>
   </section>
+
+  <hr>
+
+  <section>
+    <div class="cols">
+      <div class="side">Blog</div>
+      <div class="measure">
+        <p>Shorter pieces, written as I go, live on
+        <a href="https://medium.com/@vulcanspark">Medium</a>. Research critiques, notes on papers I
+        am reading, and the occasional essay that has nothing to do with the
+        brain.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="cols">
+      <div class="side">Essays</div>
+      <div class="measure">
+        <p>Earlier writing, mostly from medical school: pieces on antimicrobial
+        resistance in Nigeria, eco-literacy and climate, and a long explainer on
+        headache. They are in a
+        <a href="https://drive.google.com/drive/folders/1MBAyUq2UNtlCbwbUkQKobKbShOWceQT4">Google Drive folder</a>.</p>
+      </div>
+    </div>
+  </section>
 """
 
 ABSTAIN = """
@@ -932,10 +981,25 @@ RESOURCES = """
           <li><a href="https://course.fast.ai/">Practical Deep Learning for
           Coders</a> &mdash; fast.ai. Top-down: you build something that works
           first and learn the theory underneath afterwards.</li>
+          <li><a href="https://automatetheboringstuff.com/">Automate the Boring
+          Stuff with Python</a> &mdash; Al Sweigart. Free online. The fastest
+          route from no programming to writing something that saves you an
+          afternoon, which is the only motivation that survives week three.</li>
+          <li><a href="https://swcarpentry.github.io/shell-novice/">The Unix
+          Shell</a> &mdash; Software Carpentry. Bash in an afternoon. Worth it
+          early: almost every neuroimaging tool is run from a terminal, and not
+          knowing the shell makes them look harder than they are.</li>
+          <li><a href="https://r4ds.hadley.nz/">R for Data Science</a> &mdash;
+          Wickham, &Ccedil;etinkaya-Rundel and Grolemund. Free online. If your
+          work is clinical data and statistics rather than imaging, start here
+          instead of Python.</li>
+          <li><a href="https://swcarpentry.github.io/git-novice/">Version
+          Control with Git</a> &mdash; Software Carpentry. Learn this before
+          you have anything worth losing.</li>
         </ul>
-        <p class="small faint" style="margin-top:1.2rem">
-        <!-- EDIT: add the Python and git resources you actually used. A short
-        honest list beats a comprehensive one. --></p>
+        <p class="small faint" style="margin-top:1.2rem">Python or R, not both.
+        Pick the one your lab uses and learn the other later, when you have a
+        reason to.</p>
       </div>
     </div>
   </section>
@@ -947,11 +1011,22 @@ RESOURCES = """
       <div class="side">NeuroAspire</div>
       <div class="measure">
         <p>I co-founded <strong>NeuroAspire</strong> in 2024 to run neuroscience
-        education for students across Nigeria. <!-- EDIT: two or three sentences
-        on what it does now, how many students, and what you want it to become.
-        Then link the site when it exists. --></p>
-        <p class="small"><a href="#">NeuroAspire &rarr;</a>
-        <span class="faint">&mdash; EDIT: link</span></p>
+        education for students across Nigeria. It has since run workshops and
+        mentoring for more than 200 of them.</p>
+        <p class="small"><a href="https://neuroaspire.vercel.app/">NeuroAspire &rarr;</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="cols">
+      <div class="side">My neuroscience shelf</div>
+      <div class="measure">
+        <p>The books, lecture series and papers I have found most useful,
+        sorted into basics, advanced, experimental methods and machine
+        learning: <a href="https://drive.google.com/drive/folders/1PyAHXQ0zby_QvZ6f0FZMRCHSiuTwe97o">a Google Drive folder</a>. It is what I
+        would hand a student who asked where to start, rather than a reading
+        list I have assembled to look thorough.</p>
       </div>
     </div>
   </section>
@@ -1330,7 +1405,7 @@ CV = """
     <div class="cols">
       <div class="side">Contact</div>
       <div class="measure">
-        <p class="small"><a href="mailto:solagbadepelumi@gmail.com">solagbadepelumi@gmail.com</a></p>
+        <p class="small"><span class="email" data-u="solagbadepelumi" data-d="gmail.com">solagbadepelumi [at] gmail [dot] com</span></p>
         __ICONROW__
       </div>
     </div>

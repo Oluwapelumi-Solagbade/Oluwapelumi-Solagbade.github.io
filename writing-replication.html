@@ -141,5 +141,24 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
 })();
 </script>
+<script>
+  /* The address is never written out in the HTML. Harvesters scrape source
+     and mostly do not run scripts, so splitting it here removes it from the
+     easy supply. Anyone with JavaScript gets a normal clickable link; anyone
+     without still sees a readable address they can retype. */
+  (function () {
+    var parts = ["solagbadepelumi", "gmail.com"];
+    var addr = parts[0] + String.fromCharCode(64) + parts[1];
+    document.querySelectorAll(".email").forEach(function (el) {
+      var a = document.createElement("a");
+      a.href = "mailto:" + (el.dataset.u || parts[0]) + String.fromCharCode(64) + (el.dataset.d || parts[1]);
+      a.textContent = (el.dataset.u || parts[0]) + String.fromCharCode(64) + (el.dataset.d || parts[1]);
+      el.replaceWith(a);
+    });
+    document.querySelectorAll("a.mail-link").forEach(function (a) {
+      a.href = "mailto:" + addr;
+    });
+  })();
+</script>
 </body>
 </html>
