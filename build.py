@@ -210,7 +210,7 @@ HOME = """
 
   <div class="measure">
     <p>I have always spoken quickly. As a child that made me curious about what
-    sets the speed of thought, and the question turned into a research interest
+    sets the speed of thought (the brain), and the question turned into a research interest
     in <strong>computational neurology</strong>: using computation to work out
     how the brain does what it does, and what has gone wrong in
     <strong>neurological disease</strong>. My aim is to use AI to decode how the
@@ -220,9 +220,8 @@ HOME = """
     <p>I am a medical student at Obafemi Awolowo University and a visiting
     research fellow at the Institute of Neuroscience and Medicine (INM-7),
     <a href="https://www.fz-juelich.de/en">Forschungszentrum J&uuml;lich</a>,
-    where I work with Simon Eickhoff and Kaustubh Patil on
-    <a href="harmonisation.html">brain-age prediction</a> across ADNI, OASIS-3,
-    PREVENT-AD, HABS-HD and a Nigerian clinical cohort. I have published
+    where I work with Prof. Simon Eickhoff, Dr Kaustubh Patil and Dr Nico Neito on
+    <a href="harmonisation.html">brain-age prediction</a> across western cohorts and a Nigerian clinical cohort. I have published
     <a href="publications.html">seven papers and reports</a>, including work in
     <em>The Lancet</em> and at
     <a href="https://neurips.cc/virtual/2026/180624">NeurIPS</a>. I plan to do a
@@ -230,7 +229,7 @@ HOME = """
     ones and I want to be trained to think like a scientist about them.</p>
 
     <p>When I am not coding, reading or brainstorming with co-founders, I cycle
-    and watch football. I write, and I read and watch more science fiction than
+    and watch football. I write creative pieces, and I read and watch more science fiction than
     is probably reasonable. I co-founded
     <a href="https://neuroaspire.vercel.app/">NeuroAspire</a> in 2024, which has
     run neuroscience workshops and mentoring for more than 200 students across
