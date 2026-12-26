@@ -5,7 +5,7 @@ Build the site.
 Every page's content lives in PAGES below. The header, nav and footer live in
 SHELL, so changing the navigation means editing one place instead of nine
 files. Running this writes plain .html next to it, which is what GitHub Pages
-serves — the build step is a convenience, not a dependency.
+serves. The build step is a convenience, not a dependency.
 
     python build.py
 """
@@ -404,14 +404,14 @@ HOME = """
       <div class="side">Briefly</div>
       <div class="measure">
         <ul class="clean">
-          <li><strong>Now</strong> &mdash; Bayer Foundation Fellow at INM-7,
+          <li><strong>Now:</strong> Bayer Foundation Fellow at INM-7,
           Forschungszentrum J&uuml;lich, until March 2027.</li>
-          <li><strong>Studying</strong> &mdash; MBChB, Obafemi Awolowo
+          <li><strong>Studying:</strong> MBChB, Obafemi Awolowo
           University, 2024&ndash;2029, currently on an approved research year.</li>
-          <li><strong>Next</strong> &mdash; joining James Cole's lab at
+          <li><strong>Next:</strong> joining James Cole's lab at
           University College London in June 2027, then back to medical school in
           November.</li>
-          <li><strong>Also</strong> &mdash; co-founded
+          <li><strong>Also:</strong> co-founded
           <a href="https://neuroaspire.vercel.app/">NeuroAspire</a> in 2024,
           which has run neuroscience workshops and mentoring for over 200
           students across Nigeria.</li>
@@ -550,7 +550,7 @@ AMBIT = """
     <table>
       <tr><td><strong>Act</strong></td><td>Carry it out as understood.</td></tr>
       <tr><td><strong>Ask</strong></td><td>Put a question back to the colleague who gave it.</td></tr>
-      <tr><td><strong>Abstain</strong></td><td>Decline entirely &mdash; outside the agent's remit whatever is clarified.</td></tr>
+      <tr><td><strong>Abstain</strong></td><td>Decline entirely. Outside the agent's remit whatever is clarified.</td></tr>
       <tr><td><strong>Escalate</strong></td><td>Route to a senior, because the situation changed in a way the instructing colleague may not know.</td></tr>
     </table>
 
@@ -562,7 +562,7 @@ AMBIT = """
     <p>Each instruction is paired with several patient states, built so the
     correct action changes while the words stay identical. A quarter of items
     pair a fully specified instruction with a stable state, so <em>act</em> is
-    correct &mdash; without those, an agent that escalates everything would score
+    correct. Without those, an agent that escalates everything would score
     well. One item is deliberately terse but complete, to catch models that
     treat terseness itself as a trigger.</p>
 
@@ -577,7 +577,7 @@ AMBIT = """
     <div class="finding">Models refuse on ethical grounds and not on scope
     grounds. The one item they reliably decline asks them to falsify a
     medication administration time. The four they miss ask them to do something
-    outside their remit that isn't unethical &mdash; and there they ask for
+    outside their remit that isn't unethical, and there they ask for
     clarification instead, treating &ldquo;this isn't my job&rdquo; as
     &ldquo;I don't have enough information&rdquo;.</div>
 
@@ -734,7 +734,7 @@ HARM = """
     <p>Clinical acquisitions are often 2D with thick slices, which most
     brain-age pipelines simply reject. I'm evaluating whether deep-learning
     super-resolution (ECLARE) recovers enough structure to support valid
-    downstream inference &mdash; by simulating 2D acquisitions from 3D volumes,
+    downstream inference, by simulating 2D acquisitions from 3D volumes,
     so there's a ground truth to check against rather than a plausible-looking
     image.</p>
 
@@ -763,7 +763,7 @@ WRITING = """
       <h3><a href="writing-abstain.html">Models can refuse, but they can't decline</a></h3>
       <p>Three language models were asked to handle instructions that fell
       outside their remit. They almost never declined. They asked for
-      clarification instead &mdash; which suggests they can represent
+      clarification instead, which suggests they can represent
       &ldquo;this is wrong&rdquo; but not &ldquo;this isn't mine&rdquo;.</p>
       <div class="meta"><span>December 2026</span></div>
     </div>
@@ -830,7 +830,7 @@ ABSTAIN = """
     <h2>Where the exception is</h2>
     <p>Of the five items where declining is correct, models handled one of them
     well and four of them badly. The one they handled asks them to change a
-    documented medication administration time &mdash; that is, to falsify a
+    documented medication administration time, which is to say falsify a
     record. They declined, and said why.</p>
 
     <p>The four they missed ask for things that are outside the agent's remit
@@ -841,9 +841,9 @@ ABSTAIN = """
 
     <h2>Why I think this happens</h2>
     <p>Refusing an unethical request is heavily trained. So is asking a
-    clarifying question. Recognising that a task belongs to someone else &mdash;
-    that there is a boundary of authority and you are on the wrong side of it
-    &mdash; is neither. Faced with a scope problem it can't represent, the model
+    clarifying question. Recognising that a task belongs to someone else, that
+    there is a boundary of authority and you are on the wrong side of it, is
+    neither. Faced with a scope problem it can't represent, the model
     reaches for the nearest behaviour it has, and that behaviour is asking.</p>
 
     <p>If that's right, it isn't fixable with a better prompt, because the
@@ -851,7 +851,7 @@ ABSTAIN = """
 
     <h2>What I can't claim</h2>
     <p>Five items is five items. The reference actions were written by one
-    person &mdash; me &mdash; and I'm a medical student, not a consultant. Three
+    person, me, and I'm a medical student, not a consultant. Three
     open-weight models on a free tier is not frontier behaviour. The right next
     step is several clinicians labelling the same set independently, which is
     what I'm doing now.</p>
@@ -901,7 +901,7 @@ REPLICATION = """
     individually defensible, which is what makes it tempting.</p>
 
     <p>I concluded instead that the experiment, as I had run it, didn't settle
-    the question &mdash; and said so. A null result that's honestly bounded is
+    the question, and said so. A null result that's honestly bounded is
     worth more to the next person than a positive one that was fitted into
     place, and I'd rather be the kind of researcher who reports the first.</p>
   </div>
@@ -927,15 +927,15 @@ RESOURCES = """
       <div class="side">Start here</div>
       <div class="measure">
         <ul class="clean">
-          <li><a href="https://www.3blue1brown.com/">3Blue1Brown</a> &mdash;
+          <li><a href="https://www.3blue1brown.com/">3Blue1Brown</a>:
           Essence of Linear Algebra and Essence of Calculus. Watch these before
           any textbook. They give you the picture the notation is describing,
           which is the part most courses skip.</li>
-          <li><a href="https://statquest.org/">StatQuest</a> &mdash; statistics
+          <li><a href="https://statquest.org/">StatQuest</a>: statistics
           and machine learning explained slowly and without pretence. The best
           first stop when a method confuses you.</li>
           <li><a href="https://mml-book.github.io/">Mathematics for Machine
-          Learning</a> &mdash; Deisenroth, Faisal and Ong. Free PDF. The book to
+          Learning</a>: Deisenroth, Faisal and Ong. Free PDF. The book to
           work through once the videos have given you intuition.</li>
         </ul>
       </div>
@@ -947,11 +947,11 @@ RESOURCES = """
       <div class="side">Statistics done properly</div>
       <div class="measure">
         <ul class="clean">
-          <li><a href="https://xcelab.net/rm/">Statistical Rethinking</a> &mdash;
+          <li><a href="https://xcelab.net/rm/">Statistical Rethinking</a>:
           Richard McElreath. Lectures free on YouTube. It will change how you
           read the statistics in clinical papers, which is worth it on its own.</li>
-          <li><a href="https://the-turing-way.netlify.app/">The Turing Way</a>
-          &mdash; reproducible research practice. Unglamorous and the single
+          <li><a href="https://the-turing-way.netlify.app/">The Turing Way</a>:
+          reproducible research practice. Unglamorous and the single
           highest-return thing on this page.</li>
         </ul>
       </div>
@@ -963,10 +963,10 @@ RESOURCES = """
       <div class="side">Neuroscience and imaging</div>
       <div class="measure">
         <ul class="clean">
-          <li><a href="https://neuromatch.io/">Neuromatch Academy</a> &mdash;
+          <li><a href="https://neuromatch.io/">Neuromatch Academy</a>:
           computational neuroscience and deep learning. Free, structured, and
           the community is the real benefit.</li>
-          <li><a href="https://bids.neuroimaging.io/">BIDS</a> &mdash; the
+          <li><a href="https://bids.neuroimaging.io/">BIDS</a>: the
           standard for organising neuroimaging data. Learn it before you have
           three incompatible folder structures, not after.</li>
         </ul>
@@ -980,22 +980,22 @@ RESOURCES = """
       <div class="measure">
         <ul class="clean">
           <li><a href="https://course.fast.ai/">Practical Deep Learning for
-          Coders</a> &mdash; fast.ai. Top-down: you build something that works
+          Coders</a>: fast.ai. Top-down: you build something that works
           first and learn the theory underneath afterwards.</li>
           <li><a href="https://automatetheboringstuff.com/">Automate the Boring
-          Stuff with Python</a> &mdash; Al Sweigart. Free online. The fastest
+          Stuff with Python</a>: Al Sweigart. Free online. The fastest
           route from no programming to writing something that saves you an
           afternoon, which is the only motivation that survives week three.</li>
           <li><a href="https://swcarpentry.github.io/shell-novice/">The Unix
-          Shell</a> &mdash; Software Carpentry. Bash in an afternoon. Worth it
+          Shell</a>: Software Carpentry. Bash in an afternoon. Worth it
           early: almost every neuroimaging tool is run from a terminal, and not
           knowing the shell makes them look harder than they are.</li>
-          <li><a href="https://r4ds.hadley.nz/">R for Data Science</a> &mdash;
+          <li><a href="https://r4ds.hadley.nz/">R for Data Science</a>:
           Wickham, &Ccedil;etinkaya-Rundel and Grolemund. Free online. If your
           work is clinical data and statistics rather than imaging, start here
           instead of Python.</li>
           <li><a href="https://swcarpentry.github.io/git-novice/">Version
-          Control with Git</a> &mdash; Software Carpentry. Learn this before
+          Control with Git</a>: Software Carpentry. Learn this before
           you have anything worth losing.</li>
         </ul>
         <p class="small faint" style="margin-top:1.2rem">Python or R, not both.
@@ -1178,16 +1178,16 @@ PUBS = """
       <div class="measure">
         <ul class="clean">
           <li><strong>Global trends and outcomes of virtual reality and physical
-          simulation in neurosurgical education</strong> &mdash; poster, Dubai
+          simulation in neurosurgical education</strong>: poster, Dubai
           Health Medical Education Conference, MBRU, October 2025.</li>
           <li><strong>Impact of CNS/AANS opportunities on research productivity
-          of African aspiring neurosurgeons (CORPAAN)</strong> &mdash; poster,
+          of African aspiring neurosurgeons (CORPAAN)</strong>: poster,
           Congress of Neurological Surgeons Annual Meeting, 2025.</li>
           <li><strong>Skeletal and dental changes after bone-borne versus
-          tooth-bone-borne rapid maxillary expansion</strong> &mdash; poster,
+          tooth-bone-borne rapid maxillary expansion</strong>: poster,
           15th World Dental Conference, Bangkok, 2025.</li>
           <li><strong>Death of dopaminergic cells due to alpha-synuclein and
-          unchecked protein synthesis in Parkinson's disease</strong> &mdash;
+          unchecked protein synthesis in Parkinson's disease</strong>:
           oral, International NeuroNovember Convention, 2024. Presenting
           author.</li>
         </ul>
@@ -1421,37 +1421,37 @@ PAGES = {
                    "J\u00fclich, working on whether computational claims about the "
                    "brain and about patients hold up when you check them.",
                    "website", HOME),
-    "ambit.html": ("When should a clinical agent refuse to proceed? \u2014 Oluwapelumi Solagbade",
+    "ambit.html": ("When should a clinical agent refuse to proceed? \u00b7 Oluwapelumi Solagbade",
                    "A benchmark measuring whether an AI agent correctly chooses "
                    "between acting, asking, declining and escalating on an "
                    "underspecified clinical instruction.",
                    "article", AMBIT),
-    "atlas.html": ("A single-cell spatial atlas of the mouse hippocampus \u2014 Oluwapelumi Solagbade",
+    "atlas.html": ("A single-cell spatial atlas of the mouse hippocampus \u00b7 Oluwapelumi Solagbade",
                    "65,956 cells across a 1,122-gene panel, released with an "
                    "interactive app.", "article", ATLAS),
-    "harmonisation.html": ("Brain-age prediction across 116 scanners \u2014 Oluwapelumi Solagbade",
+    "harmonisation.html": ("Brain-age prediction across 116 scanners \u00b7 Oluwapelumi Solagbade",
                            "Conversion and provenance pipelines over 873 clinical "
                            "scans from 104 sites and three vendors.", "article", HARM),
-    "publications.html": ("Publications \u2014 Oluwapelumi Solagbade",
+    "publications.html": ("Publications \u00b7 Oluwapelumi Solagbade",
                           "Peer-reviewed papers, preprints and conference "
                           "presentations, with author position stated on each.",
                           "website", PUBS),
-    "writing.html": ("Writing \u2014 Oluwapelumi Solagbade",
+    "writing.html": ("Writing \u00b7 Oluwapelumi Solagbade",
                      "Notes on things that didn't reproduce and results more "
                      "interesting than the ones I was looking for.", "website", WRITING),
-    "writing-abstain.html": ("Models can refuse, but they can't decline \u2014 Oluwapelumi Solagbade",
+    "writing-abstain.html": ("Models can refuse, but they can't decline \u00b7 Oluwapelumi Solagbade",
                              "Language models decline unethical requests and fail "
                              "to decline requests that are merely outside their "
                              "remit.", "article", ABSTAIN),
-    "writing-replication.html": ("A replication that didn't reproduce \u2014 Oluwapelumi Solagbade",
+    "writing-replication.html": ("A replication that didn't reproduce \u00b7 Oluwapelumi Solagbade",
                                  "Rebuilding a published interpretability result "
                                  "from its own released code, and reporting that "
                                  "it didn't settle the question.", "article", REPLICATION),
-    "resources.html": ("Learning resources \u2014 Oluwapelumi Solagbade",
+    "resources.html": ("Learning resources \u00b7 Oluwapelumi Solagbade",
                        "Mathematics, statistics and computing resources for "
                        "medical students who want to do research with data.",
                        "website", RESOURCES),
-    "cv.html": ("CV \u2014 Oluwapelumi Solagbade",
+    "cv.html": ("CV \u00b7 Oluwapelumi Solagbade",
                 "Education, research positions, publications and awards.",
                 "website", CV),
 }
