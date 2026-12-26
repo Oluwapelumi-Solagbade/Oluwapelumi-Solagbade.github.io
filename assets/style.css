@@ -433,3 +433,6 @@ html { scroll-padding-top: 5.5rem; }
   font-weight: 600; color: var(--ink-faint); margin: 2.2rem 0 0.7rem;
 }
 .subhead:first-child { margin-top: 0; }
+
+/* A repo name with no link yet: same type, no link affordance. */
+.repo .name.unpub { color: var(--ink-faint); text-decoration: none; cursor: default; }

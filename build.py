@@ -115,7 +115,7 @@ __BODY__
 
 <footer class="bottom">
   <div class="wrap">
-    <span>&copy; 2027 Oluwapelumi Solagbade</span>
+    <span>&copy; 2026 Oluwapelumi Solagbade</span>
     <span>Last updated __UPDATED__</span>
     <span class="right">
       <a href="https://github.com/Oluwapelumi-Solagbade">GitHub</a> &middot;
@@ -491,14 +491,15 @@ HOME = """
           pre-registered decision rule. Tested, with CI.</p>
         </div>
         <div class="repo">
-          <a class="name" href="#">merfish-glial-niche</a>
+          <span class="name unpub">merfish-glial-niche</span>
           <p>The scanpy and squidpy pipeline behind the hippocampal niche
-          analysis. <span class="faint">EDIT: link, or remove this entry.</span></p>
+          analysis. <span class="faint">Not public yet.</span></p>
         </div>
         <div class="repo">
-          <a class="name" href="#">worm-tracker</a>
+          <span class="name unpub">worm-tracker</span>
           <p>Automated multi-worm counting for behavioural assays: OpenCV with
-          a Kalman filter, Hungarian assignment and trajectory smoothing. <span class="faint">EDIT: link, or remove.</span></p>
+          a Kalman filter, Hungarian assignment and trajectory smoothing.
+          <span class="faint">Not public yet.</span></p>
         </div>
         <p class="small faint" style="margin-top:1.1rem">More on
         <a href="https://github.com/Oluwapelumi-Solagbade">GitHub</a>.</p>
