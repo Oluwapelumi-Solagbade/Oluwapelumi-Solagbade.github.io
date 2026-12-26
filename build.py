@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 # Set by hand, not by the build. An automatic stamp would refresh every time
 # you rebuilt, which turns a trust signal into a lie. Change it when you
 # actually change something.
-LAST_UPDATED = "26 December 2026"
+LAST_UPDATED = "27 December 2026"
 
 NAV = [
     ("index.html", "Home"),
@@ -255,7 +255,7 @@ HOME = """
     <p>When I am not coding or reading, I cycle, play the piano and watch
     football. I write, and I read more science fiction than I admit to. I
     co-founded <a href="https://neuroaspire.vercel.app/">NeuroAspire</a> in
-    2024, which has run neuroscience workshops and mentoring for more than 200
+    2024, which has run neuroscience workshops and mentoring for more than 400
     students across Nigeria.</p>
   </div>
 
@@ -435,7 +435,7 @@ HOME = """
           November.</li>
           <li><strong>Also:</strong> co-founded
           <a href="https://neuroaspire.vercel.app/">NeuroAspire</a> in 2024,
-          which has run neuroscience workshops and mentoring for over 200
+          which has run neuroscience workshops and mentoring for more than 400
           students across Nigeria.</li>
         </ul>
         <p class="small faint" style="margin-top:1rem">Full record on the
@@ -1035,7 +1035,7 @@ RESOURCES = """
       <div class="measure">
         <p>I co-founded <strong>NeuroAspire</strong> in 2024 to run neuroscience
         education for students across Nigeria. It has since run workshops and
-        mentoring for more than 200 of them.</p>
+        mentoring for more than 400 of them.</p>
         <p class="small"><a href="https://neuroaspire.vercel.app/">NeuroAspire &rarr;</a></p>
       </div>
     </div>
@@ -1391,7 +1391,7 @@ CV = """
         <ul class="record">
           <li><div>
             <div class="what"><a href="https://neuroaspire.vercel.app/">NeuroAspire</a></div>
-            <div class="org">Co-founder and Director. Neuroscience workshops and mentoring for over 200 students across Nigeria.</div>
+            <div class="org">Co-founder and Director. Neuroscience workshops and mentoring for more than 400 students across Nigeria.</div>
           </div><div class="when">2024&ndash;</div></li>
           <li><div>
             <div class="what">Neurogenomics Interest Group B, CoGSAYR</div>
