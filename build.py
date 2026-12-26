@@ -10,6 +10,7 @@ serves — the build step is a convenience, not a dependency.
     python build.py
 """
 
+import hashlib
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -75,7 +76,7 @@ SHELL = """<!DOCTYPE html>
 <meta property="og:title" content="__TITLE__">
 <meta property="og:description" content="__DESC__">
 <meta property="og:type" content="__OGTYPE__">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=__CSSV__">
 <script>
   /* Applied before first paint so a chosen theme never flashes the default. */
   try {
@@ -1380,13 +1381,27 @@ PAGES = {
 }
 
 
+def css_version():
+    """Short hash of the stylesheet, appended to its URL.
+
+    Browsers cache CSS hard. Without this a visitor who has seen the site
+    before gets new HTML against their old stylesheet, which looks like the
+    design broke rather than like a cache. A new hash is a new URL, so the
+    cache cannot serve the stale file.
+    """
+    css = (HERE / "assets" / "style.css").read_bytes()
+    return hashlib.sha256(css).hexdigest()[:8]
+
+
 def main():
+    cssv = css_version()
     for name, (title, desc, ogtype, body) in PAGES.items():
         html = SHELL
         for token, value in [
             ("__TITLE__", title), ("__DESC__", desc), ("__OGTYPE__", ogtype),
             ("__NAV__", nav_html(name)), ("__BODY__", body),
             ("__UPDATED__", LAST_UPDATED), ("__PALETTE__", ICON["palette"]),
+            ("__CSSV__", cssv),
         ]:
             html = html.replace(token, value)
         html = html.replace("__ICONROW__", icon_row())
