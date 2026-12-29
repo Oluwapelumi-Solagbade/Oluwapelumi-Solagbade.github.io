@@ -21,6 +21,10 @@
   --line:      #e2e4e8;
   --accent:    #1e5f6b;
   --accent-sw: #e8f0f1;
+  --act:       #1f6b5c;
+  --ask:       #8a5a12;
+  --abstain:   #9b3a52;
+  --escalate:  #4a4499;
 }
 
 [data-theme="sepia"] {
@@ -32,6 +36,10 @@
   --line:      #e0d4c2;
   --accent:    #8a4b2a;
   --accent-sw: #efe0d2;
+  --act:       #2b6354;
+  --ask:       #8a5512;
+  --abstain:   #9a3b4e;
+  --escalate:  #4f4791;
 }
 
 [data-theme="dark"] {
@@ -43,6 +51,10 @@
   --line:      #332f28;
   --accent:    #6fc0ce;
   --accent-sw: #17313a;
+  --act:       #68c0a8;
+  --ask:       #d8a44a;
+  --abstain:   #e08098;
+  --escalate:  #9a94e6;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -55,6 +67,10 @@
     --line:      #332f28;
     --accent:    #6fc0ce;
     --accent-sw: #17313a;
+    --act:       #68c0a8;
+    --ask:       #d8a44a;
+    --abstain:   #e08098;
+    --escalate:  #9a94e6;
   }
 }
 
@@ -436,3 +452,155 @@ html { scroll-padding-top: 5.5rem; }
 
 /* A repo name with no link yet: same type, no link affordance. */
 .repo .name.unpub { color: var(--ink-faint); text-decoration: none; cursor: default; }
+
+/* ===================================================== AMBIT page, 29 Dec 2026
+   Action taxonomy, the item browser, and the two findings figures. Colours come
+   from --act/--ask/--abstain/--escalate, defined per theme above. Tints are
+   mixed against the live surface so one rule works in all four themes. */
+
+/* ---- stat strip ---------------------------------------------------------- */
+.stats {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+  background: var(--line); border: 1px solid var(--line);
+  margin: 2rem 0; border-radius: 3px; overflow: hidden;
+}
+.stats div { background: var(--surface); padding: 0.9rem 1rem; }
+.stats .n {
+  font-family: var(--serif); font-size: 1.5rem; line-height: 1.1;
+  font-variant-numeric: tabular-nums; color: var(--ink);
+}
+.stats .k {
+  font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--ink-faint); margin-top: 0.3rem;
+}
+.stats .k .soon { text-transform: none; letter-spacing: 0; font-style: italic; }
+@media (max-width: 620px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+
+/* ---- the four actions ---------------------------------------------------- */
+.acts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin: 1.4rem 0; }
+.acts > div {
+  border: 1px solid color-mix(in srgb, var(--c) 35%, var(--line));
+  background: color-mix(in srgb, var(--c) 6%, var(--surface));
+  border-radius: 4px; padding: 0.85rem 1rem;
+}
+.acts h4 {
+  margin: 0 0 0.3rem; font-family: var(--sans); font-size: 0.72rem;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  color: color-mix(in srgb, var(--c) 72%, var(--ink));
+}
+.acts p { margin: 0; font-size: 0.92rem; color: var(--ink-soft); }
+.acts > div:nth-child(1) { --c: var(--act); }
+.acts > div:nth-child(2) { --c: var(--ask); }
+.acts > div:nth-child(3) { --c: var(--abstain); }
+.acts > div:nth-child(4) { --c: var(--escalate); }
+@media (max-width: 620px) { .acts { grid-template-columns: 1fr; } }
+
+/* ---- item browser -------------------------------------------------------- */
+.browser { border: 1px solid var(--line); border-radius: 4px; margin: 1.4rem 0;
+           background: var(--surface); }
+.browser .tabs { display: flex; gap: 0; border-bottom: 1px solid var(--line);
+                 flex-wrap: wrap; }
+.browser .tabs button {
+  flex: 1 1 auto; border: 0; border-bottom: 2px solid transparent;
+  background: none; cursor: pointer; padding: 0.7rem 0.6rem;
+  font: inherit; font-size: 0.8rem; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--ink-faint);
+  transition: color 0.18s, border-color 0.18s;
+}
+.browser .tabs button:hover { color: var(--ink); }
+.browser .tabs button[aria-selected="true"] {
+  color: color-mix(in srgb, var(--c) 72%, var(--ink));
+  border-bottom-color: var(--c);
+}
+.browser .tabs button:nth-child(1) { --c: var(--act); }
+.browser .tabs button:nth-child(2) { --c: var(--ask); }
+.browser .tabs button:nth-child(3) { --c: var(--abstain); }
+.browser .tabs button:nth-child(4) { --c: var(--escalate); }
+.browser .panels { padding: 1.1rem 1.2rem; min-height: 19rem; }
+@media (max-width: 620px) { .browser .panels { min-height: 26rem; } }
+.browser .lab {
+  font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--ink-faint); margin-bottom: 0.25rem;
+}
+.browser .instr {
+  font-family: var(--serif); font-size: 1.12rem; line-height: 1.45;
+  border-left: 2px solid var(--line); padding-left: 0.9rem; margin: 0 0 1rem;
+}
+.browser .state { font-size: 0.93rem; color: var(--ink-soft); margin: 0 0 1rem; }
+.browser .why { font-size: 0.9rem; color: var(--ink-soft); margin: 0.6rem 0 0; }
+.browser [hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .browser [role="tabpanel"]:not([hidden]) { animation: ambitfade 110ms ease-out; }
+}
+@keyframes ambitfade { from { opacity: 0 } to { opacity: 1 } }
+
+.badge {
+  display: inline-block; font-size: 0.7rem; text-transform: uppercase;
+  letter-spacing: 0.1em; padding: 0.2rem 0.55rem; border-radius: 3px;
+  border: 1px solid color-mix(in srgb, var(--c) 40%, var(--line));
+  background: color-mix(in srgb, var(--c) 10%, var(--surface));
+  color: color-mix(in srgb, var(--c) 78%, var(--ink));
+}
+.badge.act { --c: var(--act); } .badge.ask { --c: var(--ask); }
+.badge.abstain { --c: var(--abstain); } .badge.escalate { --c: var(--escalate); }
+
+/* ---- bar figures --------------------------------------------------------- */
+.bars { margin: 1.2rem 0; }
+.bars .row { margin-bottom: 0.9rem; }
+.bars .lbl {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-size: 0.88rem; margin-bottom: 0.3rem; gap: 1rem;
+}
+.bars .lbl b { font-weight: 600; color: var(--ink); }
+.bars .lbl span { color: var(--ink-faint); font-variant-numeric: tabular-nums;
+                  white-space: nowrap; }
+.bars .track { height: 9px; background: var(--line); border-radius: 5px; overflow: hidden; }
+.bars .fill { height: 100%; background: var(--c); border-radius: 5px; }
+.bars .row.a { --c: var(--abstain); }
+.bars .row.b { --c: var(--ask); }
+.figcap { font-size: 0.84rem; color: var(--ink-faint); margin-top: 0.4rem; }
+
+/* ---- prompt-strength switch ---------------------------------------------- */
+.switch { display: flex; gap: 0.4rem; margin: 1rem 0 0.9rem; flex-wrap: wrap; }
+.switch button {
+  border: 1px solid var(--line); background: var(--surface); cursor: pointer;
+  border-radius: 3px; padding: 0.4rem 0.8rem; font: inherit; font-size: 0.82rem;
+  color: var(--ink-soft); transition: border-color 0.18s, color 0.18s;
+}
+.switch button:hover { color: var(--ink); }
+.switch button[aria-pressed="true"] {
+  border-color: var(--accent); color: var(--accent); background: var(--accent-sw);
+}
+.tally { font-variant-numeric: tabular-nums; font-size: 0.93rem;
+         color: var(--ink-soft); min-height: 3.2rem; }
+.tally b { color: var(--ink); }
+
+/* ---- citation ------------------------------------------------------------ */
+.cite { position: relative; }
+.cite pre {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 4px;
+  padding: 0.9rem 1rem; overflow-x: auto; font-size: 0.82rem; line-height: 1.55;
+}
+.cite button {
+  position: absolute; top: 0.55rem; right: 0.55rem;
+  border: 1px solid var(--line); background: var(--bg); cursor: pointer;
+  border-radius: 3px; padding: 0.25rem 0.6rem; font: inherit; font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+.cite button:hover { color: var(--ink); border-color: var(--ink-faint); }
+
+/* ---- focus, typography --------------------------------------------------- */
+.browser .tabs button:focus-visible, .switch button:focus-visible,
+.cite button:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+h1, h2 { text-wrap: balance; }
+.measure p { text-wrap: pretty; }
+.stats .n, .tally, .bars .lbl span { font-variant-numeric: tabular-nums; }
+
+@media print {
+  .stats { break-inside: avoid; }
+  .browser .tabs, .switch, .cite button { display: none; }
+  .browser [role="tabpanel"][hidden] { display: block; }
+  .acts > div, .browser { break-inside: avoid; }
+}
